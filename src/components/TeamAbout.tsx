@@ -1,15 +1,16 @@
-import React from 'react';
-import { 
-  Code, 
-  Database, 
-  Layers, 
-  Palette, 
-  Box, 
-  TrendingUp, 
-  Languages, 
-  ArrowUpRight 
+'use client';
+
+import React, { useRef } from 'react';
+import {
+  Code,
+  Database,
+  Layers,
+  Palette,
+  TrendingUp,
+  Languages,
 } from 'lucide-react';
 import { teamRolesData, industriesData } from '../data/portfolioData';
+import { useScrollReveal } from '@/lib/gsap';
 
 const roleIcons: Record<string, React.ReactNode> = {
   'Frontend Developers': <Code className="w-4 h-4" />,
@@ -21,17 +22,24 @@ const roleIcons: Record<string, React.ReactNode> = {
 };
 
 export const TeamAbout: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useScrollReveal(sectionRef, [
+    { selector: '.team-header-item', stagger: 0.08 },
+    { selector: '.team-role-card', trigger: '.team-grid', y: 24, stagger: 0.06 },
+    { selector: '.team-industries-panel', trigger: '.team-industries-panel', y: 20 },
+  ]);
+
   return (
-    <section id="team" className="py-20 border-b border-line bg-bg relative">
+    <section ref={sectionRef} id="team" className="py-20 border-b border-line bg-bg relative">
       <div className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto text-left">
-        
         {/* Section Header */}
         <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 border border-line bg-bg-raised px-2.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-muted mb-4">
+          <div className="team-header-item inline-flex items-center gap-2 border border-line bg-bg-raised px-2.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-muted mb-4">
             <span>[ 05 // DISTRIBUTED TEAM ]</span>
           </div>
 
-          <h2 className="font-display uppercase text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.03em] text-ink leading-[1.05] mb-4">
+          <h2 className="team-header-item font-display uppercase text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.03em] text-ink leading-[1.05] mb-4">
             A Specialized Distributed Team{' '}
             <span className="font-serif italic font-normal tracking-normal lowercase block sm:inline text-ink">
               built for
@@ -39,17 +47,17 @@ export const TeamAbout: React.FC = () => {
             Complete Execution.
           </h2>
 
-          <p className="font-sans text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
+          <p className="team-header-item font-sans text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
             We are a nimble, professional team scattered across multiple locations &mdash; bringing together seasoned developers, UI/UX designers, SEO strategists, and localization experts. We started small, but we are gradually growing with every product we deliver.
           </p>
         </div>
 
         {/* Team Disciplines Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div className="team-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           {teamRolesData.map((member, index) => (
-            <div 
+            <div
               key={member.role}
-              className="border border-line bg-bg hover:bg-bg-raised p-6 flex flex-col justify-between transition-colors duration-150 group"
+              className="team-role-card border border-line bg-bg hover:bg-bg-raised p-6 flex flex-col justify-between transition-colors duration-150 group"
             >
               <div>
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-line">
@@ -82,7 +90,7 @@ export const TeamAbout: React.FC = () => {
           ))}
 
           {/* Organic Trajectory Card */}
-          <div className="border border-line bg-bg-raised p-6 flex flex-col justify-between">
+          <div className="team-role-card border border-line bg-bg-raised p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-3 mb-4 border-b border-line">
                 <div className="w-7 h-7 border border-line bg-bg-sunken text-ink flex items-center justify-center">
@@ -102,7 +110,7 @@ export const TeamAbout: React.FC = () => {
               </h3>
 
               <p className="font-sans text-xs text-muted leading-relaxed font-normal">
-                We don't inflate our headcount with corporate layers. Our agility is our superpower: direct communication with the engineers and designers building your software.
+                We don&apos;t inflate our headcount with corporate layers. Our agility is our superpower: direct communication with the engineers and designers building your software.
               </p>
             </div>
 
@@ -114,7 +122,7 @@ export const TeamAbout: React.FC = () => {
         </div>
 
         {/* Industries Matrix */}
-        <div className="border border-line bg-bg-raised p-6 sm:p-8">
+        <div className="team-industries-panel border border-line bg-bg-raised p-6 sm:p-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div>
               <h3 className="font-display uppercase text-lg font-bold text-ink">
@@ -131,8 +139,8 @@ export const TeamAbout: React.FC = () => {
 
           <div className="flex flex-wrap gap-2">
             {industriesData.map((ind, i) => (
-              <span 
-                key={i} 
+              <span
+                key={i}
                 className="font-mono text-[11px] uppercase tracking-wider px-3 py-1 border border-line bg-bg text-muted hover:text-ink hover:border-line-strong transition-colors"
               >
                 {ind}
@@ -140,7 +148,6 @@ export const TeamAbout: React.FC = () => {
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );

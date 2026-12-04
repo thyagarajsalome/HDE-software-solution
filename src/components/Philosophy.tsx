@@ -1,25 +1,34 @@
-import React from 'react';
-import { Check, X } from 'lucide-react';
+'use client';
+
+import React, { useRef } from 'react';
+import { useScrollReveal } from '@/lib/gsap';
 
 export const Philosophy: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useScrollReveal(sectionRef, [
+    { selector: '.philosophy-header-item', stagger: 0.08 },
+    { selector: '.philosophy-statement', trigger: '.philosophy-statement', y: 22 },
+    { selector: '.philosophy-card', trigger: '.philosophy-grid', y: 24, stagger: 0.1 },
+  ]);
+
   return (
-    <section id="philosophy" className="py-20 border-b border-line bg-bg relative">
+    <section ref={sectionRef} id="philosophy" className="py-20 border-b border-line bg-bg relative">
       <div className="px-4 sm:px-6 lg:px-12 max-w-6xl mx-auto text-left">
-        
         {/* Section Header */}
         <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 border border-line bg-bg-raised px-2.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-muted mb-4">
+          <div className="philosophy-header-item inline-flex items-center gap-2 border border-line bg-bg-raised px-2.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-muted mb-4">
             <span>[ 04 // OPERATIONAL PRINCIPLE ]</span>
           </div>
 
-          <h2 className="font-display uppercase text-3xl sm:text-5xl md:text-6xl font-bold tracking-[-0.03em] text-ink leading-[1.0] mb-4">
+          <h2 className="philosophy-header-item font-display uppercase text-3xl sm:text-5xl md:text-6xl font-bold tracking-[-0.03em] text-ink leading-[1.0] mb-4">
             When We Can Deliver, <span className="text-accent">We Say YES.</span><br />
-            If It’s Out Of Scope, <span className="text-faint">We Say NO.</span>
+            If It&rsquo;s Out Of Scope, <span className="text-faint">We Say NO.</span>
           </h2>
         </div>
 
         {/* Editorial Statement Box */}
-        <div className="border border-line bg-bg-raised p-8 sm:p-12 mb-10 relative">
+        <div className="philosophy-statement border border-line bg-bg-raised p-8 sm:p-12 mb-10 relative">
           <p className="font-serif italic text-xl sm:text-2xl text-ink leading-relaxed mb-6 font-normal">
             &ldquo;If we accept any project, and we know we can deliver your customized software application with exceptional quality and reliability, <strong className="font-semibold text-accent not-italic font-sans">we say YES</strong>. But if an inquiry is technically out of our scope, misaligned with realistic timelines, or mathematically unsound, <strong className="font-semibold text-faint not-italic font-sans">we say NO</strong>.&rdquo;
           </p>
@@ -30,10 +39,9 @@ export const Philosophy: React.FC = () => {
         </div>
 
         {/* YES vs NO Comparison Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          
+        <div className="philosophy-grid grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* YES Box */}
-          <div className="border border-line bg-bg hover:bg-bg-raised p-7 transition-colors flex flex-col justify-between">
+          <div className="philosophy-card border border-line bg-bg hover:bg-bg-raised p-7 transition-colors flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-4 mb-5 border-b border-line">
                 <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-accent">
@@ -74,7 +82,7 @@ export const Philosophy: React.FC = () => {
           </div>
 
           {/* NO Box */}
-          <div className="border border-line bg-bg hover:bg-bg-raised p-7 transition-colors flex flex-col justify-between">
+          <div className="philosophy-card border border-line bg-bg hover:bg-bg-raised p-7 transition-colors flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-4 mb-5 border-b border-line">
                 <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-faint">
@@ -113,9 +121,7 @@ export const Philosophy: React.FC = () => {
               Pragmatic Commercial Integrity
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
 import { LiveProduction } from '@/components/LiveProduction';
@@ -12,61 +12,92 @@ import { TeamAbout } from '@/components/TeamAbout';
 import { OrderConfigurator } from '@/components/OrderConfigurator';
 import { GalleryModal } from '@/components/GalleryModal';
 import { Footer } from '@/components/Footer';
-import { Project } from '@/types';
+import { Project, ServiceItem } from '@/types';
+
+const SERVICE_TO_ORDER_MAP: Record<string, { appType?: string; scopes?: string[] }> = {
+  frontend: { appType: 'Frontend Web App' },
+  backend: { appType: 'Backend & APIs' },
+  fullstack: { appType: 'Full Stack SaaS' },
+  'custom-software': { appType: 'Custom Software' },
+  'ai-integration': { appType: 'AI Integration' },
+  'api-integration': { appType: 'API Gateway', scopes: ['API & 3rd Party Integrations'] },
+  'mobile-apps': { appType: 'Mobile App' },
+  'desktop-apps': { appType: 'Desktop & CAD' },
+  'cli-tools': { appType: 'CLI & DevOps' },
+  'lifecycle-support': {
+    scopes: [
+      'Bug Fixing & Performance Optimization',
+      'Cloud Hosting & Maintenance (24/7)',
+    ],
+  },
+};
 
 export default function Home() {
   const [isDark, setIsDark] = useState<boolean>(true);
+  const themeInitializedRef = useRef(false);
   const [galleryProject, setGalleryProject] = useState<Project | null>(null);
   const [orderDescription, setOrderDescription] = useState<string>('');
   const [orderAppType, setOrderAppType] = useState<string>('');
+  const [orderScopes, setOrderScopes] = useState<string[]>([]);
+  const [orderRequestKey, setOrderRequestKey] = useState<number>(0);
 
+  // Sync initial React state from the DOM class already applied by layout.tsx's head script
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem('hde-theme');
-      if (saved) {
-        setIsDark(saved === 'dark');
-      } else {
-        setIsDark(window.matchMedia('(prefers-color-scheme: dark)').matches);
-      }
-    } catch (e) {}
+    const isDomDark = document.documentElement.classList.contains('dark');
+    setIsDark(isDomDark);
+    themeInitializedRef.current = true;
   }, []);
 
   useEffect(() => {
+    if (!themeInitializedRef.current) return;
     const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-      root.setAttribute('data-theme', 'dark');
-      localStorage.setItem('hde-theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      root.setAttribute('data-theme', 'light');
-      localStorage.setItem('hde-theme', 'light');
-    }
+    try {
+      if (isDark) {
+        root.classList.add('dark');
+        root.setAttribute('data-theme', 'dark');
+        localStorage.setItem('hde-theme', 'dark');
+      } else {
+        root.classList.remove('dark');
+        root.setAttribute('data-theme', 'light');
+        localStorage.setItem('hde-theme', 'light');
+      }
+    } catch {}
   }, [isDark]);
 
   const toggleTheme = () => {
-    setIsDark(prev => !prev);
+    setIsDark((prev) => !prev);
+  };
+
+  const scrollToOrder = () => {
+    const orderSection = document.getElementById('order');
+    if (orderSection) {
+      orderSection.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   const handleOrderApp = (appName: string) => {
     setOrderDescription(
       `I am interested in ordering a customized application inspired by "${appName}". Here are my technical requirements:\n`
     );
-    const orderSection = document.getElementById('order');
-    if (orderSection) {
-      orderSection.scrollIntoView({ behavior: 'smooth' });
-    }
+    setOrderRequestKey((k) => k + 1);
+    scrollToOrder();
   };
 
-  const handleSelectService = (serviceName: string) => {
-    setOrderAppType(serviceName);
-    setOrderDescription(
-      `I need tailored engineering services for "${serviceName}". Here is an overview of what we are aiming to achieve:\n`
-    );
-    const orderSection = document.getElementById('order');
-    if (orderSection) {
-      orderSection.scrollIntoView({ behavior: 'smooth' });
+  const handleSelectService = (service: ServiceItem) => {
+    const mapped = SERVICE_TO_ORDER_MAP[service.id];
+    if (mapped?.appType) {
+      setOrderAppType(mapped.appType);
     }
+    if (mapped?.scopes) {
+      setOrderScopes(mapped.scopes);
+    } else {
+      setOrderScopes([]);
+    }
+    setOrderDescription(
+      `I need tailored engineering services for "${service.title}". Here is an overview of what we are aiming to achieve:\n`
+    );
+    setOrderRequestKey((k) => k + 1);
+    scrollToOrder();
   };
 
   return (
@@ -85,9 +116,11 @@ export default function Home() {
           <Process />
           <Philosophy />
           <TeamAbout />
-          <OrderConfigurator 
-            initialDescription={orderDescription} 
-            initialAppType={orderAppType} 
+          <OrderConfigurator
+            initialDescription={orderDescription}
+            initialAppType={orderAppType}
+            initialScopes={orderScopes}
+            requestKey={orderRequestKey}
           />
         </main>
 
@@ -96,10 +129,10 @@ export default function Home() {
       </div>
 
       {/* Interactive Screenshot Gallery Modal */}
-      <GalleryModal 
-        project={galleryProject} 
-        onClose={() => setGalleryProject(null)} 
-        onOrder={handleOrderApp} 
+      <GalleryModal
+        project={galleryProject}
+        onClose={() => setGalleryProject(null)}
+        onOrder={handleOrderApp}
       />
     </div>
   );

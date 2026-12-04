@@ -37,7 +37,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
 
       {/* Main Navigation Bar */}
       <nav className="sticky top-0 z-40 bg-bg/90 backdrop-blur-md border-b border-line transition-colors">
-        <div className="px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
+        <div className="px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between">
           
           {/* Brand Logo */}
           <a href="#" className="group flex items-center">
@@ -57,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
               className="text-muted hover:text-ink transition-colors flex items-center gap-1.5"
             >
               <span>Applications</span>
-              <span className="text-[9px] font-mono px-1.5 py-0.2 border border-accent/40 text-accent font-bold">
+              <span className="text-[9px] font-mono px-1.5 py-0.5 border border-accent/40 text-accent font-bold">
                 LIVE
               </span>
             </a>
@@ -71,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
               href="#team" 
               className="text-muted hover:text-ink transition-colors"
             >
-              Team & Scope
+              Team &amp; Scope
             </a>
             <a 
               href="#philosophy" 
@@ -85,6 +85,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
           <div className="flex items-center gap-2.5">
             {/* Theme Toggle Button - Sharp architectural styling */}
             <button 
+              type="button"
               onClick={toggleTheme}
               className="w-9 h-9 border border-line hover:border-line-strong bg-bg-raised text-ink flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Toggle dark/light mode"
@@ -108,9 +109,11 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
 
             {/* Mobile Menu Toggle */}
             <button 
+              type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
               className="lg:hidden w-9 h-9 border border-line text-ink flex items-center justify-center hover:bg-bg-raised cursor-pointer"
-              aria-label="Open menu"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
             >
               {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>

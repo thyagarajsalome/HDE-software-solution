@@ -1,23 +1,25 @@
 'use client';
 
-import React from 'react';
-import { 
-  Layout, 
-  Database, 
-  Layers, 
-  Cpu, 
-  Sparkles, 
-  Cable, 
-  Smartphone, 
-  Monitor, 
-  Terminal, 
-  Wrench, 
-  ArrowUpRight 
+import React, { useRef } from 'react';
+import {
+  Layout,
+  Database,
+  Layers,
+  Cpu,
+  Sparkles,
+  Cable,
+  Smartphone,
+  Monitor,
+  Terminal,
+  Wrench,
+  ArrowUpRight,
 } from 'lucide-react';
 import { servicesData } from '../data/portfolioData';
+import { ServiceItem } from '../types';
+import { useScrollReveal } from '@/lib/gsap';
 
 interface ServicesProps {
-  onSelectService: (serviceId: string) => void;
+  onSelectService: (service: ServiceItem) => void;
 }
 
 const serviceIcons: Record<string, React.ReactNode> = {
@@ -34,17 +36,23 @@ const serviceIcons: Record<string, React.ReactNode> = {
 };
 
 export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useScrollReveal(sectionRef, [
+    { selector: '.services-header-item', stagger: 0.08 },
+    { selector: '.service-card', trigger: '.services-grid', y: 24, stagger: 0.05 },
+  ]);
+
   return (
-    <section id="services" className="py-20 border-b border-line bg-bg relative">
+    <section ref={sectionRef} id="services" className="py-20 border-b border-line bg-bg relative">
       <div className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
-        
         {/* Section Header */}
         <div className="max-w-3xl mb-14 text-left">
-          <div className="inline-flex items-center gap-2 border border-line bg-bg-raised px-2.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-muted mb-4">
-            <span>[ 01 // CAPABILITIES & SERVICES ]</span>
+          <div className="services-header-item inline-flex items-center gap-2 border border-line bg-bg-raised px-2.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-muted mb-4">
+            <span>[ 01 // CAPABILITIES &amp; SERVICES ]</span>
           </div>
 
-          <h2 className="font-display uppercase text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.03em] text-ink leading-[1.05] mb-4">
+          <h2 className="services-header-item font-display uppercase text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.03em] text-ink leading-[1.05] mb-4">
             Tailored Services For{' '}
             <span className="font-serif italic font-normal tracking-normal lowercase block sm:inline text-ink">
               every layer
@@ -52,19 +60,19 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
             Of Your Stack.
           </h2>
 
-          <p className="font-sans text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
+          <p className="services-header-item font-sans text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
             Whether you need an entire software application created from scratch or specific engineering for your existing product, we tailor our craft to your exact technical and business requirements.
           </p>
         </div>
 
         {/* Services Grid with Hairline Architectural Borders */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-line">
+        <div className="services-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-line">
           {servicesData.map((service, index) => {
             const indexNumber = String(index + 1).padStart(2, '0');
             return (
-              <div 
-                key={service.id} 
-                className="border-r border-b border-line bg-bg hover:bg-bg-raised p-7 transition-colors duration-150 flex flex-col justify-between group text-left"
+              <div
+                key={service.id}
+                className="service-card border-r border-b border-line bg-bg hover:bg-bg-raised p-7 transition-colors duration-150 flex flex-col justify-between group text-left"
               >
                 <div>
                   {/* Top Row: Monospace Index, Icon, and Badge */}
@@ -109,8 +117,9 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
                   <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
                     End-to-End Delivery
                   </span>
-                  <button 
-                    onClick={() => onSelectService(service.title)}
+                  <button
+                    type="button"
+                    onClick={() => onSelectService(service)}
                     className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink font-semibold group-hover:text-accent transition-colors cursor-pointer"
                   >
                     <span>Commission Service</span>
@@ -121,7 +130,6 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
             );
           })}
         </div>
-
       </div>
     </section>
   );

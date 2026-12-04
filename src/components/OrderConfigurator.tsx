@@ -1,11 +1,14 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Mail, MessageCircle, Copy, Check, ArrowUpRight } from 'lucide-react';
+import { gsap, useGSAP } from '@/lib/gsap';
 
 interface OrderConfiguratorProps {
   initialDescription?: string;
   initialAppType?: string;
+  initialScopes?: string[];
+  requestKey?: number;
 }
 
 const availableAppTypes = [
@@ -17,37 +20,140 @@ const availableAppTypes = [
   { id: 'desktop', name: 'Desktop & CAD', desc: 'Canvas, Vector, Native' },
   { id: 'cli', name: 'CLI & DevOps', desc: 'Terminal & Scripts' },
   { id: 'custom', name: 'Custom Software', desc: 'Bespoke Workflows' },
-  { id: 'api', name: 'API Gateway', desc: 'Payments & Webhooks' }
+  { id: 'api', name: 'API Gateway', desc: 'Payments & Webhooks' },
 ];
 
 export const OrderConfigurator: React.FC<OrderConfiguratorProps> = ({
   initialDescription = '',
-  initialAppType = ''
+  initialAppType = '',
+  initialScopes = [],
+  requestKey = 0,
 }) => {
   const [selectedApps, setSelectedApps] = useState<string[]>(['Frontend Web App']);
   const [scopes, setScopes] = useState<string[]>([
     'From Scratch to Production',
-    'Cloud Hosting & Maintenance'
+    'Cloud Hosting & Maintenance (24/7)',
   ]);
   const [clientName, setClientName] = useState('');
   const [clientEmail, setClientEmail] = useState('');
+  const [emailError, setEmailError] = useState<string | null>(null);
   const [clientPhone, setClientPhone] = useState('');
   const [timeline, setTimeline] = useState('Standard (3-6 Weeks)');
   const [description, setDescription] = useState(initialDescription);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const blueprintRef = useRef<HTMLDivElement>(null);
+  const toastRef = useRef<HTMLDivElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
+  const prevSpecKeyRef = useRef<string>('');
 
   useEffect(() => {
     if (initialDescription) {
       setDescription(initialDescription);
     }
-  }, [initialDescription]);
+  }, [initialDescription, requestKey]);
 
   useEffect(() => {
-    if (initialAppType && !selectedApps.includes(initialAppType)) {
-      setSelectedApps(prev => [...prev, initialAppType]);
+    if (initialAppType) {
+      setSelectedApps((prev) => (prev.includes(initialAppType) ? prev : [...prev, initialAppType]));
     }
-  }, [initialAppType]);
+  }, [initialAppType, requestKey]);
+
+  useEffect(() => {
+    if (initialScopes && initialScopes.length > 0) {
+      setScopes((prev) => Array.from(new Set([...prev, ...initialScopes])));
+    }
+  }, [initialScopes, requestKey]);
+
+  // Scroll-triggered entrance for header, step cards, and blueprint readout
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.order-header-item', {
+          y: 22,
+          autoAlpha: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity,visibility',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 82%',
+            once: true,
+          },
+        });
+
+        gsap.from('.order-step-card', {
+          y: 26,
+          autoAlpha: 0,
+          duration: 0.6,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity,visibility',
+          scrollTrigger: {
+            trigger: '.order-grid',
+            start: 'top 84%',
+            once: true,
+          },
+        });
+
+        gsap.from('.order-blueprint-panel', {
+          x: 24,
+          autoAlpha: 0,
+          duration: 0.7,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity,visibility',
+          scrollTrigger: {
+            trigger: '.order-grid',
+            start: 'top 84%',
+            once: true,
+          },
+        });
+      });
+    },
+    { scope: sectionRef }
+  );
+
+  // Subtle "blueprint recompile" pulse when user toggles apps, scopes, or timeline
+  useGSAP(
+    () => {
+      const specKey = `${selectedApps.join('|')}::${scopes.join('|')}::${timeline}`;
+      if (!prevSpecKeyRef.current) {
+        prevSpecKeyRef.current = specKey;
+        return;
+      }
+      if (prevSpecKeyRef.current === specKey) {
+        return;
+      }
+      prevSpecKeyRef.current = specKey;
+      if (!blueprintRef.current) return;
+
+      gsap.fromTo(
+        blueprintRef.current,
+        { opacity: 0.65 },
+        { opacity: 1, duration: 0.28, ease: 'power2.out', clearProps: 'opacity' }
+      );
+    },
+    { dependencies: [selectedApps, scopes, timeline] }
+  );
+
+  // Crisp slide-in animation for toast notification
+  useGSAP(
+    () => {
+      if (toastMessage && toastRef.current) {
+        gsap.fromTo(
+          toastRef.current,
+          { y: 20, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.35, ease: 'power3.out' }
+        );
+      }
+    },
+    { dependencies: [toastMessage] }
+  );
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -57,20 +163,22 @@ export const OrderConfigurator: React.FC<OrderConfiguratorProps> = ({
   };
 
   const toggleAppType = (name: string) => {
-    setSelectedApps(prev => 
-      prev.includes(name) ? prev.filter(a => a !== name) : [...prev, name]
+    setSelectedApps((prev) =>
+      prev.includes(name) ? prev.filter((a) => a !== name) : [...prev, name]
     );
   };
 
   const toggleScope = (scopeName: string) => {
-    setScopes(prev =>
-      prev.includes(scopeName) ? prev.filter(s => s !== scopeName) : [...prev, scopeName]
+    setScopes((prev) =>
+      prev.includes(scopeName)
+        ? prev.filter((s) => s !== scopeName)
+        : [...prev, scopeName]
     );
   };
 
   const generateSpecificationText = (): string => {
     const appsText = selectedApps.join(', ') || 'Custom Application';
-    const scopesText = scopes.map(s => `- ${s}`).join('\n') || '- None specified';
+    const scopesText = scopes.map((s) => `- ${s}`).join('\n') || '- None specified';
 
     return `HDE CUSTOM SOFTWARE APPLICATION ORDER SPECIFICATION
 --------------------------------------------------
@@ -93,41 +201,57 @@ Submitted via HDE Software Solutions Platform`;
 
   const handleCopy = () => {
     const text = generateSpecificationText();
-    navigator.clipboard.writeText(text).then(() => {
-      showToast('Specification successfully copied to clipboard!');
-    }).catch(() => {
-      showToast('Please select and copy the text manually.');
-    });
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        setCopied(true);
+        showToast('Specification successfully copied to clipboard!');
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {
+        showToast('Please select and copy the text manually.');
+      });
   };
 
   const handleSubmitEmail = async (e: React.FormEvent) => {
     e.preventDefault();
+    const trimmedEmail = clientEmail.trim();
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setEmailError('Please enter a valid email address so we can reply.');
+      showToast('Please enter a valid email address first.');
+      emailInputRef.current?.focus();
+      return;
+    }
+
+    setEmailError(null);
     setIsSubmitting(true);
 
     const specText = generateSpecificationText();
     const payload = {
       clientName,
-      clientEmail,
+      clientEmail: trimmedEmail,
       clientPhone,
       timeline,
       selectedApps,
       scopes,
       description,
       specText,
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
     };
 
     try {
       await fetch('/api/order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
       });
-    } catch (err) {
+    } catch {
       console.log('Background API log completed');
     }
 
-    const subject = encodeURIComponent(`Custom App Order: ${selectedApps.join(', ')} - ${clientName || 'Inquiry'}`);
+    const subject = encodeURIComponent(
+      `Custom App Order: ${selectedApps.join(', ')} - ${clientName || 'Inquiry'}`
+    );
     const body = encodeURIComponent(specText);
     window.location.href = `mailto:thyagaraja1983@gmail.com?subject=${subject}&body=${body}`;
 
@@ -142,12 +266,14 @@ Submitted via HDE Software Solutions Platform`;
   };
 
   return (
-    <section id="order" className="py-20 border-b border-line bg-bg relative">
+    <section ref={sectionRef} id="order" className="py-20 border-b border-line bg-bg relative">
       <div className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto text-left">
-        
-        {/* Toast Notification */}
+        {/* Crisp Architectural Toast Notification */}
         {toastMessage && (
-          <div className="fixed bottom-6 right-6 z-50 bg-invert-bg text-invert-fg border border-line px-5 py-3 font-mono text-xs uppercase tracking-wider shadow-2xl flex items-center gap-2 animate-bounce">
+          <div
+            ref={toastRef}
+            className="fixed bottom-6 right-6 z-50 bg-invert-bg text-invert-fg border border-line px-5 py-3 font-mono text-xs uppercase tracking-wider shadow-2xl flex items-center gap-2"
+          >
             <Check className="w-4 h-4 text-accent" />
             <span>{toastMessage}</span>
           </div>
@@ -155,11 +281,11 @@ Submitted via HDE Software Solutions Platform`;
 
         {/* Section Header */}
         <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 border border-line bg-bg-raised px-2.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-muted mb-4">
+          <div className="order-header-item inline-flex items-center gap-2 border border-line bg-bg-raised px-2.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-muted mb-4">
             <span>[ 06 // ORDER CONFIGURATOR ]</span>
           </div>
 
-          <h2 className="font-display uppercase text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.03em] text-ink leading-[1.05] mb-4">
+          <h2 className="order-header-item font-display uppercase text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.03em] text-ink leading-[1.05] mb-4">
             Configure Your Custom{' '}
             <span className="font-serif italic font-normal tracking-normal lowercase block sm:inline text-ink">
               software application
@@ -167,19 +293,17 @@ Submitted via HDE Software Solutions Platform`;
             Specification.
           </h2>
 
-          <p className="font-sans text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
+          <p className="order-header-item font-sans text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
             Select the components, services, and lifecycle scope you need. Our system compiles a technical blueprint in real-time. You can submit it directly to our engineering desk via email or WhatsApp.
           </p>
         </div>
 
         {/* Interactive 2-Column Architectural Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
+        <div className="order-grid grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Form Controls (7 cols) */}
           <div className="lg:col-span-7 space-y-8">
-            
             {/* Step 1: Application Types Multi-Select */}
-            <div className="border border-line bg-bg-raised p-6 sm:p-7">
+            <div className="order-step-card border border-line bg-bg-raised p-6 sm:p-7">
               <div className="flex items-center justify-between pb-3 mb-4 border-b border-line">
                 <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-ink">
                   [ STEP 01 ] // Select Application Types
@@ -190,23 +314,27 @@ Submitted via HDE Software Solutions Platform`;
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                {availableAppTypes.map(app => {
+                {availableAppTypes.map((app) => {
                   const isSelected = selectedApps.includes(app.name);
                   return (
                     <button
                       key={app.id}
                       type="button"
                       onClick={() => toggleAppType(app.name)}
-                      className={`p-3 text-left border transition-all cursor-pointer ${
-                        isSelected 
-                          ? 'bg-invert-bg text-invert-fg border-invert-bg' 
-                          : 'bg-bg text-ink border-line hover:border-line-strong'
+                      className={`p-3 text-left border transition-all duration-150 active:scale-[0.97] cursor-pointer ${
+                        isSelected
+                          ? 'bg-invert-bg text-invert-fg border-invert-bg'
+                          : 'bg-bg text-ink border-line hover:border-line-strong hover:-translate-y-0.5'
                       }`}
                     >
                       <div className="font-display uppercase text-xs font-bold leading-tight">
                         {app.name}
                       </div>
-                      <div className={`font-mono text-[9px] mt-1 ${isSelected ? 'text-invert-fg/70' : 'text-faint'}`}>
+                      <div
+                        className={`font-mono text-[9px] mt-1 ${
+                          isSelected ? 'text-invert-fg/70' : 'text-faint'
+                        }`}
+                      >
                         {app.desc}
                       </div>
                     </button>
@@ -216,7 +344,7 @@ Submitted via HDE Software Solutions Platform`;
             </div>
 
             {/* Step 2: Lifecycle Scope */}
-            <div className="border border-line bg-bg-raised p-6 sm:p-7">
+            <div className="order-step-card border border-line bg-bg-raised p-6 sm:p-7">
               <div className="flex items-center justify-between pb-3 mb-4 border-b border-line">
                 <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-ink">
                   [ STEP 02 ] // Lifecycle Scope
@@ -233,22 +361,26 @@ Submitted via HDE Software Solutions Platform`;
                   'Bug Fixing & Performance Optimization',
                   'Cloud Hosting & Maintenance (24/7)',
                   'API & 3rd Party Integrations',
-                  'UI/UX Design & Design Systems'
+                  'UI/UX Design & Design Systems',
                 ].map((scope, idx) => {
                   const isChecked = scopes.includes(scope);
                   return (
-                    <label 
+                    <label
                       key={idx}
                       onClick={() => toggleScope(scope)}
-                      className={`p-3 border flex items-center gap-3 cursor-pointer select-none transition-colors ${
-                        isChecked 
-                          ? 'bg-bg border-ink text-ink font-semibold' 
+                      className={`p-3 border flex items-center gap-3 cursor-pointer select-none transition-all duration-150 active:scale-[0.98] ${
+                        isChecked
+                          ? 'bg-bg border-ink text-ink font-semibold'
                           : 'bg-bg border-line text-muted hover:border-line-strong'
                       }`}
                     >
-                      <div className={`w-4 h-4 border flex items-center justify-center text-[10px] font-mono ${
-                        isChecked ? 'border-ink bg-invert-bg text-invert-fg' : 'border-line bg-bg'
-                      }`}>
+                      <div
+                        className={`w-4 h-4 border flex items-center justify-center text-[10px] font-mono transition-colors ${
+                          isChecked
+                            ? 'border-ink bg-invert-bg text-invert-fg'
+                            : 'border-line bg-bg'
+                        }`}
+                      >
                         {isChecked && '✓'}
                       </div>
                       <span className="font-mono text-xs uppercase tracking-wide">
@@ -261,10 +393,10 @@ Submitted via HDE Software Solutions Platform`;
             </div>
 
             {/* Step 3: Contact & Description */}
-            <div className="border border-line bg-bg-raised p-6 sm:p-7 space-y-4">
+            <div className="order-step-card border border-line bg-bg-raised p-6 sm:p-7 space-y-4">
               <div className="flex items-center justify-between pb-3 mb-2 border-b border-line">
                 <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-ink">
-                  [ STEP 03 ] // Client Details & Brief
+                  [ STEP 03 ] // Client Details &amp; Brief
                 </span>
                 <span className="font-mono text-[10px] text-muted">
                   Confidential
@@ -276,10 +408,10 @@ Submitted via HDE Software Solutions Platform`;
                   <label className="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">
                     Your Name / Organization
                   </label>
-                  <input 
-                    type="text" 
-                    value={clientName} 
-                    onChange={e => setClientName(e.target.value)} 
+                  <input
+                    type="text"
+                    value={clientName}
+                    onChange={(e) => setClientName(e.target.value)}
                     placeholder="e.g. John Doe / TechCorp"
                     className="w-full bg-bg-sunken border border-line text-ink font-mono text-xs p-3 focus:border-ink focus:outline-none transition-colors"
                   />
@@ -289,14 +421,26 @@ Submitted via HDE Software Solutions Platform`;
                   <label className="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">
                     Your Email Address *
                   </label>
-                  <input 
-                    type="email" 
+                  <input
+                    ref={emailInputRef}
+                    type="email"
                     required
-                    value={clientEmail} 
-                    onChange={e => setClientEmail(e.target.value)} 
+                    value={clientEmail}
+                    onChange={(e) => {
+                      setClientEmail(e.target.value);
+                      if (emailError) setEmailError(null);
+                    }}
                     placeholder="name@company.com"
-                    className="w-full bg-bg-sunken border border-line text-ink font-mono text-xs p-3 focus:border-ink focus:outline-none transition-colors"
+                    aria-invalid={Boolean(emailError)}
+                    className={`w-full bg-bg-sunken border text-ink font-mono text-xs p-3 focus:outline-none transition-colors ${
+                      emailError ? 'border-rose-500 focus:border-rose-500' : 'border-line focus:border-ink'
+                    }`}
                   />
+                  {emailError && (
+                    <p className="font-mono text-[10px] text-rose-500 mt-1">
+                      {emailError}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -305,10 +449,10 @@ Submitted via HDE Software Solutions Platform`;
                   <label className="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">
                     Phone / WhatsApp (Optional)
                   </label>
-                  <input 
-                    type="tel" 
-                    value={clientPhone} 
-                    onChange={e => setClientPhone(e.target.value)} 
+                  <input
+                    type="tel"
+                    value={clientPhone}
+                    onChange={(e) => setClientPhone(e.target.value)}
                     placeholder="+91..."
                     className="w-full bg-bg-sunken border border-line text-ink font-mono text-xs p-3 focus:border-ink focus:outline-none transition-colors"
                   />
@@ -318,9 +462,9 @@ Submitted via HDE Software Solutions Platform`;
                   <label className="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">
                     Estimated Timeline
                   </label>
-                  <select 
-                    value={timeline} 
-                    onChange={e => setTimeline(e.target.value)}
+                  <select
+                    value={timeline}
+                    onChange={(e) => setTimeline(e.target.value)}
                     className="w-full bg-bg-sunken border border-line text-ink font-mono text-xs p-3 focus:border-ink focus:outline-none transition-colors cursor-pointer"
                   >
                     <option value="Urgent (1-2 Weeks)">Urgent (1-2 Weeks)</option>
@@ -333,29 +477,25 @@ Submitted via HDE Software Solutions Platform`;
 
               <div>
                 <label className="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">
-                  Project Requirements & Features
+                  Project Requirements &amp; Features
                 </label>
-                <textarea 
+                <textarea
                   rows={4}
                   value={description}
-                  onChange={e => setDescription(e.target.value)}
+                  onChange={(e) => setDescription(e.target.value)}
                   placeholder="Describe your desired software application, key user stories, required integrations, and current bottlenecks..."
                   className="w-full bg-bg-sunken border border-line text-ink font-mono text-xs p-3 focus:border-ink focus:outline-none transition-colors"
                 />
               </div>
-
             </div>
-
           </div>
 
-          {/* Right Column: Real-Time Technical Blueprint Readout (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col justify-between">
-            
+          {/* Right Column: Sticky Real-Time Technical Blueprint Readout (5 cols) */}
+          <div className="order-blueprint-panel lg:col-span-5 lg:sticky lg:top-24 flex flex-col justify-between">
             <div className="border border-line bg-bg-raised p-6 sm:p-7 flex flex-col h-full">
-              
               <div className="flex items-center justify-between pb-3 mb-4 border-b border-line">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-accent" />
+                  <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
                   <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-ink">
                     [ BLUEPRINT SPECIFICATION ]
                   </span>
@@ -365,40 +505,51 @@ Submitted via HDE Software Solutions Platform`;
                   onClick={handleCopy}
                   className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-muted hover:text-ink transition-colors cursor-pointer"
                 >
-                  <Copy className="w-3 h-3" />
-                  <span>Copy</span>
+                  {copied ? (
+                    <>
+                      <Check className="w-3 h-3 text-accent" />
+                      <span className="text-ink font-semibold">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3 h-3" />
+                      <span>Copy</span>
+                    </>
+                  )}
                 </button>
               </div>
 
               {/* Real-time formatted code block */}
-              <div className="flex-1 bg-bg-sunken border border-line p-4 font-mono text-xs leading-relaxed text-ink overflow-x-auto whitespace-pre-wrap select-all min-h-[300px]">
+              <div
+                ref={blueprintRef}
+                className="flex-1 bg-bg-sunken border border-line p-4 font-mono text-xs leading-relaxed text-ink overflow-x-auto whitespace-pre-wrap select-all min-h-[300px]"
+              >
                 {generateSpecificationText()}
               </div>
 
               {/* Action Buttons */}
               <div className="pt-6 space-y-2.5">
-                
                 {/* 1. Email Submission */}
                 <button
                   type="button"
                   onClick={handleSubmitEmail}
                   disabled={isSubmitting}
-                  className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 bg-invert-bg text-invert-fg font-mono uppercase text-[11px] tracking-[0.14em] font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+                  className="btn-sheen group w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 bg-invert-bg text-invert-fg font-mono uppercase text-[11px] tracking-[0.14em] font-semibold hover:opacity-95 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-60"
                 >
                   <Mail className="w-4 h-4" />
-                  <span>Submit Order via Email</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <span>{isSubmitting ? 'Compiling Order...' : 'Submit Order via Email'}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </button>
 
                 {/* 2. Direct WhatsApp */}
                 <button
                   type="button"
                   onClick={handleWhatsApp}
-                  className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3 bg-bg-raised text-ink border border-line hover:border-line-strong font-mono uppercase text-[11px] tracking-[0.14em] font-semibold hover:bg-bg-sunken transition-colors cursor-pointer"
+                  className="group w-full inline-flex items-center justify-center gap-2.5 px-5 py-3 bg-bg-raised text-ink border border-line hover:border-line-strong font-mono uppercase text-[11px] tracking-[0.14em] font-semibold hover:bg-bg-sunken active:scale-[0.98] transition-all cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 text-emerald-500" />
                   <span>Send Blueprint on WhatsApp</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-muted" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
                 </button>
 
                 {/* Direct Contact Info */}
@@ -406,15 +557,10 @@ Submitted via HDE Software Solutions Platform`;
                   <span>Direct Desk: thyagaraja1983@gmail.com</span>
                   <span>+91 9113989237</span>
                 </div>
-
               </div>
-
             </div>
-
           </div>
-
         </div>
-
       </div>
     </section>
   );

@@ -101,3 +101,21 @@
   background-color: currentColor;
   animation: radar-pulse 2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
 }
+
+/* Subtle architectural sheen on primary invert buttons */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-sheen:hover::after {
+  transform: translateX(100%);
+}
