@@ -39,3 +39,6 @@ next-env.d.ts
 # editor settings
 .idea/
 .vscode/
+
+# supabase cli temp files
+supabase/.temp/
