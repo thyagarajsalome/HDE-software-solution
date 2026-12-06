@@ -263,12 +263,17 @@ Submitted via HDE Software Solutions Platform`;
       timestamp: new Date().toISOString(),
     };
 
+    let savedToDatabase = false;
     try {
-      await fetch('/api/order', {
+      const response = await fetch('/api/order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
+      if (response.ok) {
+        const result = await response.json();
+        savedToDatabase = Boolean(result?.savedToDatabase);
+      }
     } catch {
       console.log('Background API log completed');
     }
@@ -280,7 +285,11 @@ Submitted via HDE Software Solutions Platform`;
     window.location.href = `mailto:thyagaraja1983@gmail.com?subject=${subject}&body=${body}`;
 
     setIsSubmitting(false);
-    showToast('Order drafted! Opening email client...');
+    showToast(
+      savedToDatabase
+        ? 'Inquiry saved to database & opening email client...'
+        : 'Order drafted! Opening email client...'
+    );
   };
 
   const handleWhatsApp = () => {

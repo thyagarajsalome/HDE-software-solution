@@ -27,12 +27,12 @@ export const metadata: Metadata = {
     'Cloud Hosting Solutions',
   ],
   authors: [{ name: 'HDE Software Studio' }],
-  metadataBase: new URL('https://hdesoftware.com'),
+  metadataBase: new URL('https://hde-software-solution.vercel.app'),
   openGraph: {
     title: 'HDE — Capable Software Engineering Studio',
     description:
       'We build customized software applications from scratch to production hosting and maintenance.',
-    url: 'https://hdesoftware.com',
+    url: 'https://hde-software-solution.vercel.app',
     siteName: 'HDE Software Studio',
     images: [
       {

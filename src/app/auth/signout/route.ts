@@ -1,0 +1,13 @@
+import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
+import { createClient } from '@/lib/supabase/server';
+
+export async function POST(request: Request) {
+  const supabase = createClient();
+  if (supabase) {
+    await supabase.auth.signOut();
+  }
+  revalidatePath('/', 'layout');
+  const { origin } = new URL(request.url);
+  return NextResponse.redirect(`${origin}/`, { status: 303 });
+}

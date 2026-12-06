@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Sun, Moon, Menu, X, ArrowUpRight } from 'lucide-react';
 import { HDELogo } from './HDELogo';
+import { AuthNavControl } from './AuthNavControl';
 
 interface NavbarProps {
   isDark: boolean;
@@ -96,6 +97,9 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
               )}
             </button>
 
+            {/* Client Portal / Login */}
+            <AuthNavControl />
+
             {/* Order App Invert CTA Button */}
             <a
               href="#order"
@@ -167,7 +171,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
               </a>
             </div>
 
-            <div className="pt-2">
+            <div className="pt-2 space-y-2">
               <a
                 href="#order"
                 onClick={() => setMobileOpen(false)}
@@ -176,6 +180,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
                 <span>Configure Application Order</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
+              <AuthNavControl mobile onNavigate={() => setMobileOpen(false)} />
             </div>
           </div>
         )}
