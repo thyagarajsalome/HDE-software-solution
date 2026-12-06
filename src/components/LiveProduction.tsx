@@ -44,45 +44,51 @@ export const LiveProduction: React.FC = () => {
                   href="https://play.google.com/store/apps/details?id=com.aihomedecorator.twa"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-sheen inline-flex items-center gap-2.5 px-4 py-2.5 bg-invert-bg text-invert-fg font-mono uppercase text-[11px] tracking-[0.12em] font-semibold hover:opacity-90 transition-opacity"
+                  className="btn-sheen inline-flex items-center gap-2.5 px-4 min-h-[44px] py-2.5 bg-invert-bg text-invert-fg font-mono uppercase text-[11px] tracking-[0.12em] font-semibold hover:opacity-90 transition-opacity"
                 >
                   <img
                     src="/images/ai-home-decorator-logo.jpg"
-                    alt="AI Home Decorator"
+                    alt=""
+                    width={20}
+                    height={20}
                     className="w-5 h-5 rounded-sm object-cover border border-white/20 flex-shrink-0"
                   />
                   <span>AI Home Decorator [5K+ Installs]</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
 
                 <a
                   href="https://homedesignenglish.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-4 py-2.5 bg-bg text-ink border border-line hover:border-line-strong font-mono uppercase text-[11px] tracking-[0.12em] font-semibold hover:bg-bg-sunken transition-colors"
+                  className="inline-flex items-center gap-2.5 px-4 min-h-[44px] py-2.5 bg-bg text-ink border border-line hover:border-line-strong font-mono uppercase text-[11px] tracking-[0.12em] font-semibold hover:bg-bg-sunken transition-colors"
                 >
                   <img
                     src="/images/hde-directory-logo.png"
-                    alt="HDE Estimator & Directory"
+                    alt=""
+                    width={20}
+                    height={20}
                     className="w-5 h-5 rounded-sm object-contain bg-white/95 p-0.5 border border-line flex-shrink-0"
                   />
                   <span>HDE Directory &amp; Estimator</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-muted" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-muted" aria-hidden="true" />
                 </a>
 
                 <a
                   href="https://wallpaint.in/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-4 py-2.5 bg-bg text-ink border border-line hover:border-line-strong font-mono uppercase text-[11px] tracking-[0.12em] font-semibold hover:bg-bg-sunken transition-colors"
+                  className="inline-flex items-center gap-2.5 px-4 min-h-[44px] py-2.5 bg-bg text-ink border border-line hover:border-line-strong font-mono uppercase text-[11px] tracking-[0.12em] font-semibold hover:bg-bg-sunken transition-colors"
                 >
                   <img
                     src="/images/wall-paint-logo.png"
-                    alt="Wall Paint AI"
+                    alt=""
+                    width={20}
+                    height={20}
                     className="w-5 h-5 rounded-sm object-contain bg-white/95 p-0.5 border border-line flex-shrink-0"
                   />
                   <span>Wall Paint AI</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-muted" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-muted" aria-hidden="true" />
                 </a>
               </div>
             </div>

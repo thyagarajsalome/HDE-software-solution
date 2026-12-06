@@ -104,9 +104,9 @@ export const Hero: React.FC = () => {
       <div className="px-4 sm:px-6 lg:px-12 relative max-w-6xl mx-auto text-center">
         {/* Top HUD Index Badge */}
         <div className="hero-badge inline-flex items-center gap-2 border border-line bg-bg-raised px-3 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-muted mb-8">
-          <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+          <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-accent motion-safe:animate-pulse" />
           <span>[ 00 // HDE SOFTWARE STUDIO ]</span>
-          <span className="text-faint">&bull;</span>
+          <span className="text-faint" aria-hidden="true">&bull;</span>
           <span className="text-ink font-semibold">CUSTOM ENGINEERING</span>
         </div>
 
@@ -130,18 +130,18 @@ export const Hero: React.FC = () => {
             href="#order"
             onMouseMove={handleMagneticMove}
             onMouseLeave={handleMagneticLeave}
-            className="hero-cta btn-sheen group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-invert-bg text-invert-fg border border-invert-bg font-mono uppercase text-[11px] font-semibold tracking-[0.14em] hover:opacity-95 transition-opacity"
+            className="hero-cta btn-sheen group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 min-h-[48px] py-3.5 bg-invert-bg text-invert-fg border border-invert-bg font-mono uppercase text-[11px] font-semibold tracking-[0.14em] hover:opacity-95 transition-opacity"
           >
             <span>Order Your Custom App</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
           </a>
 
           <a
             href="#portfolio"
-            className="hero-cta group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-bg-raised text-ink border border-line hover:border-line-strong font-mono uppercase text-[11px] font-semibold tracking-[0.14em] hover:bg-bg-sunken transition-colors"
+            className="hero-cta group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 min-h-[48px] py-3.5 bg-bg-raised text-ink border border-line hover:border-line-strong font-mono uppercase text-[11px] font-semibold tracking-[0.14em] hover:bg-bg-sunken transition-colors"
           >
             <span>Explore Built Systems</span>
-            <ArrowUpRight className="w-4 h-4 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
+            <ArrowUpRight className="w-4 h-4 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" aria-hidden="true" />
           </a>
         </div>
 
@@ -151,7 +151,7 @@ export const Hero: React.FC = () => {
             <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted flex items-center justify-between mb-2">
               <span>[ METRIC // 01 ]</span>
               <span className="inline-flex items-center gap-1.5 text-accent font-bold">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent animate-ping" />
+                <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-accent motion-safe:animate-ping" />
                 LIVE
               </span>
             </div>

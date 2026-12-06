@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
 import { LiveProduction } from '@/components/LiveProduction';
@@ -32,46 +32,83 @@ const SERVICE_TO_ORDER_MAP: Record<string, { appType?: string; scopes?: string[]
   },
 };
 
+function applyColorScheme(stored: 'light' | 'dark' | null, systemPrefersDark: boolean): boolean {
+  const effectiveDark = stored ? stored === 'dark' : systemPrefersDark;
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="color-scheme"]');
+
+  if (meta) {
+    meta.setAttribute('content', stored ?? 'light dark');
+  }
+  root.classList.toggle('dark', effectiveDark);
+  root.setAttribute('data-theme', effectiveDark ? 'dark' : 'light');
+  return effectiveDark;
+}
+
 export default function Home() {
   const [isDark, setIsDark] = useState<boolean>(true);
-  const themeInitializedRef = useRef(false);
   const [galleryProject, setGalleryProject] = useState<Project | null>(null);
   const [orderDescription, setOrderDescription] = useState<string>('');
   const [orderAppType, setOrderAppType] = useState<string>('');
   const [orderScopes, setOrderScopes] = useState<string[]>([]);
   const [orderRequestKey, setOrderRequestKey] = useState<number>(0);
 
-  // Sync initial React state from the DOM class already applied by layout.tsx's head script
   useEffect(() => {
-    const isDomDark = document.documentElement.classList.contains('dark');
-    setIsDark(isDomDark);
-    themeInitializedRef.current = true;
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const syncFromStorageAndSystem = () => {
+      let stored: 'light' | 'dark' | null = null;
+      try {
+        const raw = localStorage.getItem('color-scheme') || localStorage.getItem('hde-theme');
+        if (raw === 'light' || raw === 'dark') stored = raw;
+      } catch {}
+      setIsDark(applyColorScheme(stored, media.matches));
+    };
+
+    syncFromStorageAndSystem();
+
+    const handleSystemChange = () => {
+      syncFromStorageAndSystem();
+    };
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === 'color-scheme' || e.key === 'hde-theme') {
+        syncFromStorageAndSystem();
+      }
+    };
+
+    media.addEventListener('change', handleSystemChange);
+    window.addEventListener('storage', handleStorage);
+    return () => {
+      media.removeEventListener('change', handleSystemChange);
+      window.removeEventListener('storage', handleStorage);
+    };
   }, []);
 
-  useEffect(() => {
-    if (!themeInitializedRef.current) return;
-    const root = document.documentElement;
+  const toggleTheme = useCallback(() => {
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const nextDark = !isDark;
+    const targetScheme: 'light' | 'dark' = nextDark ? 'dark' : 'light';
+    const matchesSystem = nextDark === systemPrefersDark;
+
+    let stored: 'light' | 'dark' | null = matchesSystem ? null : targetScheme;
     try {
-      if (isDark) {
-        root.classList.add('dark');
-        root.setAttribute('data-theme', 'dark');
-        localStorage.setItem('hde-theme', 'dark');
+      localStorage.removeItem('hde-theme');
+      if (stored) {
+        localStorage.setItem('color-scheme', stored);
       } else {
-        root.classList.remove('dark');
-        root.setAttribute('data-theme', 'light');
-        localStorage.setItem('hde-theme', 'light');
+        localStorage.removeItem('color-scheme');
       }
     } catch {}
-  }, [isDark]);
 
-  const toggleTheme = () => {
-    setIsDark((prev) => !prev);
-  };
+    setIsDark(applyColorScheme(stored, systemPrefersDark));
+  }, [isDark]);
 
   const scrollToOrder = () => {
     const orderSection = document.getElementById('order');
     if (orderSection) {
-      orderSection.scrollIntoView({ behavior: 'smooth' });
+      orderSection.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      });
     }
   };
 
@@ -108,7 +145,7 @@ export default function Home() {
         <Navbar isDark={isDark} toggleTheme={toggleTheme} />
 
         {/* Main Content Sections */}
-        <main>
+        <main id="main-content" tabIndex={-1}>
           <Hero />
           <LiveProduction />
           <Services onSelectService={handleSelectService} />

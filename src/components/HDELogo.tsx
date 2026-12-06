@@ -22,6 +22,9 @@ export const HDELogo: React.FC<HDELogoProps> = ({
           viewBox="0 0 100 100" 
           fill="none" 
           xmlns="http://www.w3.org/2000/svg"
+          aria-hidden={showText ? true : undefined}
+          role={showText ? undefined : 'img'}
+          aria-label={showText ? undefined : 'HDE Software Engineering'}
           className="w-full h-full drop-shadow-sm"
         >
           <defs>

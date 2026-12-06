@@ -111,7 +111,11 @@ export const Projects: React.FC<ProjectsProps> = ({ onOpenGallery, onOrderApp })
           </p>
 
           {/* Filter Bar */}
-          <div className="projects-header-item flex flex-wrap items-center gap-2 pt-6">
+          <div
+            role="group"
+            aria-label="Filter built applications by category"
+            className="projects-header-item flex flex-wrap items-center gap-2 pt-6"
+          >
             {[
               { id: 'all', label: 'All Systems' },
               { id: 'ai', label: 'AI & Vision' },
@@ -122,8 +126,10 @@ export const Projects: React.FC<ProjectsProps> = ({ onOpenGallery, onOrderApp })
             ].map((tab) => (
               <button
                 key={tab.id}
+                type="button"
+                aria-pressed={activeFilter === tab.id}
                 onClick={() => setActiveFilter(tab.id as ProjectCategory)}
-                className={`px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] border transition-all duration-200 active:scale-[0.97] cursor-pointer ${
+                className={`px-3.5 min-h-[36px] py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] border transition-colors duration-200 active:scale-[0.97] cursor-pointer ${
                   activeFilter === tab.id
                     ? 'bg-invert-bg text-invert-fg border-invert-bg font-semibold'
                     : 'bg-bg text-muted border-line hover:border-line-strong hover:text-ink'
@@ -165,6 +171,9 @@ export const Projects: React.FC<ProjectsProps> = ({ onOpenGallery, onOrderApp })
                         <img
                           src={project.appLogo}
                           alt={`${project.title} logo`}
+                          width={40}
+                          height={40}
+                          loading="lazy"
                           className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                         />
                       </div>

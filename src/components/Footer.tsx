@@ -6,12 +6,10 @@ export const Footer: React.FC = () => {
   return (
     <footer className="border-t border-line bg-bg text-muted pt-16 pb-12 transition-colors">
       <div className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto text-left">
-        
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-line">
-          
           {/* Brand Column (2 cols) */}
           <div className="lg:col-span-2 space-y-4">
-            <a href="#" className="inline-block">
+            <a href="#" className="inline-block" aria-label="HDE Software Studio Home">
               <HDELogo size={38} />
             </a>
 
@@ -37,13 +35,13 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 uppercase tracking-wider">
               <li><a href="#services" className="hover:text-ink transition-colors">Frontend Web Apps</a></li>
-              <li><a href="#services" className="hover:text-ink transition-colors">Backend Solutions & DBs</a></li>
+              <li><a href="#services" className="hover:text-ink transition-colors">Backend Solutions &amp; DBs</a></li>
               <li><a href="#services" className="hover:text-ink transition-colors">Full Stack SaaS Platforms</a></li>
-              <li><a href="#services" className="hover:text-ink transition-colors">AI & Agentic Systems</a></li>
-              <li><a href="#services" className="hover:text-ink transition-colors">Mobile Apps (Android & iOS)</a></li>
-              <li><a href="#services" className="hover:text-ink transition-colors">Desktop & CAD Software</a></li>
-              <li><a href="#services" className="hover:text-ink transition-colors">CLI Tools & Automation</a></li>
-              <li><a href="#services" className="hover:text-ink transition-colors">Cloud Hosting & 24/7 SLA</a></li>
+              <li><a href="#services" className="hover:text-ink transition-colors">AI &amp; Agentic Systems</a></li>
+              <li><a href="#services" className="hover:text-ink transition-colors">Mobile Apps (Android &amp; iOS)</a></li>
+              <li><a href="#services" className="hover:text-ink transition-colors">Desktop &amp; CAD Software</a></li>
+              <li><a href="#services" className="hover:text-ink transition-colors">CLI Tools &amp; Automation</a></li>
+              <li><a href="#services" className="hover:text-ink transition-colors">Cloud Hosting &amp; 24/7 SLA</a></li>
             </ul>
           </div>
 
@@ -54,44 +52,72 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 uppercase tracking-wider">
               <li>
-                <a 
-                  href="https://play.google.com/store/apps/details?id=com.aihomedecorator.twa" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.aihomedecorator.twa"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-ink transition-colors inline-flex items-center gap-1.5"
                 >
-                  <img src="/images/ai-home-decorator-logo.jpg" alt="" className="w-3.5 h-3.5 rounded-sm object-cover" />
+                  <img
+                    src="/images/ai-home-decorator-logo.jpg"
+                    alt=""
+                    width={14}
+                    height={14}
+                    loading="lazy"
+                    className="w-3.5 h-3.5 rounded-sm object-cover"
+                  />
                   <span>AI Home Decorator</span>
-                  <ArrowUpRight className="w-3 h-3 text-faint" />
+                  <ArrowUpRight className="w-3 h-3 text-faint" aria-hidden="true" />
                 </a>
               </li>
               <li>
-                <a 
-                  href="https://homedesignenglish.com/" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
+                <a
+                  href="https://homedesignenglish.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-ink transition-colors inline-flex items-center gap-1.5"
                 >
-                  <img src="/images/hde-directory-logo.png" alt="" className="w-3.5 h-3.5 rounded-sm object-contain bg-white/90" />
-                  <span>HDE Directory & Estimator</span>
-                  <ArrowUpRight className="w-3 h-3 text-faint" />
+                  <img
+                    src="/images/hde-directory-logo.png"
+                    alt=""
+                    width={14}
+                    height={14}
+                    loading="lazy"
+                    className="w-3.5 h-3.5 rounded-sm object-contain bg-white/90"
+                  />
+                  <span>HDE Directory &amp; Estimator</span>
+                  <ArrowUpRight className="w-3 h-3 text-faint" aria-hidden="true" />
                 </a>
               </li>
               <li>
-                <a 
-                  href="https://wallpaint.in/" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
+                <a
+                  href="https://wallpaint.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-ink transition-colors inline-flex items-center gap-1.5"
                 >
-                  <img src="/images/wall-paint-logo.png" alt="" className="w-3.5 h-3.5 rounded-sm object-contain bg-white/90" />
+                  <img
+                    src="/images/wall-paint-logo.png"
+                    alt=""
+                    width={14}
+                    height={14}
+                    loading="lazy"
+                    className="w-3.5 h-3.5 rounded-sm object-contain bg-white/90"
+                  />
                   <span>Wall Paint AI Visualizer</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-faint" />
+                  <ArrowUpRight className="w-3 h-3 text-faint" aria-hidden="true" />
                 </a>
               </li>
               <li>
                 <a href="#portfolio" className="hover:text-ink transition-colors inline-flex items-center gap-1.5">
-                  <img src="/images/hde-icon.png" alt="" className="w-3.5 h-3.5 rounded-sm object-contain" />
+                  <img
+                    src="/images/hde-icon.png"
+                    alt=""
+                    width={14}
+                    height={14}
+                    loading="lazy"
+                    className="w-3.5 h-3.5 rounded-sm object-contain"
+                  />
                   <span>HDE Studio (Desktop CAD)</span>
                 </a>
               </li>
@@ -107,28 +133,27 @@ export const Footer: React.FC = () => {
             </h4>
             <div className="space-y-2.5">
               <a href="mailto:thyagaraja1983@gmail.com" className="flex items-center gap-2 hover:text-ink transition-colors">
-                <Mail className="w-3.5 h-3.5 text-accent flex-shrink-0" />
+                <Mail className="w-3.5 h-3.5 text-accent flex-shrink-0" aria-hidden="true" />
                 <span>thyagaraja1983@gmail.com</span>
               </a>
 
               <a href="tel:+919113989237" className="flex items-center gap-2 hover:text-ink transition-colors">
-                <Phone className="w-3.5 h-3.5 text-accent flex-shrink-0" />
+                <Phone className="w-3.5 h-3.5 text-accent flex-shrink-0" aria-hidden="true" />
                 <span>+91 9113989237</span>
               </a>
 
               <div className="flex items-center gap-2 text-faint pt-1">
-                <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
+                <MapPin className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
                 <span>Bengaluru / Distributed Globally</span>
               </div>
             </div>
           </div>
-
         </div>
 
         {/* Bottom Sub-footer */}
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[10px] text-faint uppercase tracking-wider">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
             <span>&copy; {new Date().getFullYear()} HDE Software Studio. All Rights Reserved.</span>
           </div>
 
@@ -137,7 +162,6 @@ export const Footer: React.FC = () => {
             <a href="#" className="hover:text-ink transition-colors">&uarr; TOP</a>
           </div>
         </div>
-
       </div>
     </footer>
   );

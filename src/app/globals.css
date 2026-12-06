@@ -1,28 +1,42 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
+  color-scheme: light dark;
+
   --bg: #f2f1ee;
   --bg-raised: #faf9f7;
   --bg-sunken: #e9e8e4;
   --ink: #101014;
   --ink-strong: #000000;
-  --muted: rgba(16, 16, 20, 0.65);
-  --faint: rgba(16, 16, 20, 0.42);
-  --line: rgba(16, 16, 20, 0.14);
-  --line-strong: rgba(16, 16, 20, 0.38);
-  --accent: #2d81ff;
+  --muted: rgba(16, 16, 20, 0.72);
+  --faint: rgba(16, 16, 20, 0.62);
+  --line: rgba(16, 16, 20, 0.16);
+  --line-strong: rgba(16, 16, 20, 0.42);
+  --accent: #1d6ef2;
   --accent-ink: #1659c4;
   --invert-bg: #101014;
   --invert-fg: #f2f1ee;
+
+  --scrollbar-thumb: #6b6b70;
+  --scrollbar-track: #e9e8e4;
 
   --font-archivo: 'Archivo', system-ui, sans-serif;
   --font-instrument: 'Instrument Serif', Georgia, serif;
   --font-inter: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
 }
 
 [data-theme="dark"], html.dark {
@@ -31,41 +45,100 @@
   --bg-sunken: #070708;
   --ink: #f2f1ee;
   --ink-strong: #ffffff;
-  --muted: rgba(242, 241, 238, 0.65);
-  --faint: rgba(242, 241, 238, 0.38);
-  --line: rgba(242, 241, 238, 0.12);
-  --line-strong: rgba(242, 241, 238, 0.28);
-  --accent: #3d8bff;
+  --muted: rgba(242, 241, 238, 0.74);
+  --faint: rgba(242, 241, 238, 0.60);
+  --line: rgba(242, 241, 238, 0.14);
+  --line-strong: rgba(242, 241, 238, 0.32);
+  --accent: #4d96ff;
   --accent-ink: #80b3ff;
   --invert-bg: #f2f1ee;
   --invert-fg: #101014;
+
+  --scrollbar-thumb: #76767e;
+  --scrollbar-track: #070708;
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 80px;
   }
-  
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     background-color: var(--bg);
     color: var(--ink);
-    font-family: var(--font-inter);
+    font-family: var(--font-inter), Inter, system-ui, sans-serif;
+    line-height: 1.5;
     transition: background-color 0.15s ease, color 0.15s ease;
   }
 
-  /* Custom scrollbar matching ArtCraft */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (forced-colors: active) {
+    :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Legacy fallback for browsers without standard scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  :root {
+    scrollbar-width: auto;
+  }
+
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--bg);
+    background: var(--scrollbar-track);
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--line-strong);
-    border-radius: 0;
+    background: var(--scrollbar-thumb);
   }
+}
+
+/* Canonical visually-hidden utility with focus-within opt-out for skip links */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Prevent page scrolling behind native modal <dialog> without mutating body overflow */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
 }
 
 /* Precision grid crosshair decorations */
@@ -77,13 +150,13 @@
   position: absolute;
   top: -10px;
   left: -8px;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 14px;
   color: var(--faint);
   line-height: 1;
 }
 
-/* Pulsing radar dot */
+/* Pulsing radar dot (opt-in under prefers-reduced-motion: no-preference) */
 @keyframes radar-pulse {
   0% { transform: scale(0.95); opacity: 0.9; }
   50% { transform: scale(2.2); opacity: 0; }
@@ -99,7 +172,11 @@
   inset: 0;
   border-radius: 9999px;
   background-color: currentColor;
-  animation: radar-pulse 2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .radar-dot::before {
+    animation: radar-pulse 2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  }
 }
 
 /* Subtle architectural sheen on primary invert buttons */
@@ -113,9 +190,13 @@
   inset: 0;
   background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
   transform: translateX(-100%);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
-.btn-sheen:hover::after {
-  transform: translateX(100%);
+@media (prefers-reduced-motion: no-preference) {
+  .btn-sheen::after {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-sheen:hover::after {
+    transform: translateX(100%);
+  }
 }

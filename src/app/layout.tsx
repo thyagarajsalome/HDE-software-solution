@@ -12,7 +12,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: 'HDE — Capable Software Engineering Studio',
-  description: 'HDE is a specialized engineering studio creating customized software applications. From scratch to production deployment, desktop CAD engines, AI integrations, mobile apps, and 24/7 cloud hosting.',
+  description:
+    'HDE is a specialized engineering studio creating customized software applications. From scratch to production deployment, desktop CAD engines, AI integrations, mobile apps, and 24/7 cloud hosting.',
   keywords: [
     'HDE',
     'HDE Software',
@@ -23,13 +24,14 @@ export const metadata: Metadata = {
     'API Gateways',
     'Mobile Apps',
     'CLI Tools',
-    'Cloud Hosting Solutions'
+    'Cloud Hosting Solutions',
   ],
   authors: [{ name: 'HDE Software Studio' }],
   metadataBase: new URL('https://hdesoftware.com'),
   openGraph: {
     title: 'HDE — Capable Software Engineering Studio',
-    description: 'We build customized software applications from scratch to production hosting and maintenance.',
+    description:
+      'We build customized software applications from scratch to production hosting and maintenance.',
     url: 'https://hdesoftware.com',
     siteName: 'HDE Software Studio',
     images: [
@@ -46,7 +48,8 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'HDE — Capable Software Engineering Studio',
-    description: 'We build customized software applications from scratch to production hosting and maintenance.',
+    description:
+      'We build customized software applications from scratch to production hosting and maintenance.',
     images: ['/images/hde-logo-full.png'],
   },
   icons: {
@@ -63,23 +66,34 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        <meta name="color-scheme" content="light dark" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
                 try {
-                  var saved = localStorage.getItem('hde-theme');
-                  if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                    document.documentElement.classList.add('dark');
-                    document.documentElement.setAttribute('data-theme', 'dark');
+                  var saved = localStorage.getItem('color-scheme') || localStorage.getItem('hde-theme');
+                  var meta = document.querySelector('meta[name="color-scheme"]');
+                  var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                  if (saved === 'dark' || saved === 'light') {
+                    if (meta) meta.setAttribute('content', saved);
+                    document.documentElement.classList.toggle('dark', saved === 'dark');
+                    document.documentElement.setAttribute('data-theme', saved);
                   } else {
-                    document.documentElement.classList.remove('dark');
-                    document.documentElement.setAttribute('data-theme', 'light');
+                    if (meta) meta.setAttribute('content', 'light dark');
+                    document.documentElement.classList.toggle('dark', prefersDark);
+                    document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
                   }
                 } catch(e) {}
               })();
             `,
           }}
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
         />
       </head>
       <body className="bg-bg text-ink antialiased selection:bg-invert-bg selection:text-invert-fg min-h-screen relative overflow-x-hidden">
