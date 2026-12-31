@@ -18,7 +18,7 @@
 2. **Showcase of Verified Production Applications with Official Logos**:
    - **AI Home Decorator** ([Google Play Store](https://play.google.com/store/apps/details?id=com.aihomedecorator.twa)): 5,000+ installs, generative AI interior restyling.
    - **HDE Construction Estimator & Directory** ([homedesignenglish.com](https://homedesignenglish.com/)): Dynamic material & labor estimation engine with contractor verification.
-   - **Wall Paint AI Visualizer** ([wallpaint.in](https://wallpaint.in/)): Computer vision edge detection & realistic surface recoloring.
+   - **Wall Paint AI Visualizer**: Computer vision edge detection & realistic surface recoloring.
    - **HDE Studio (Desktop CAD Suite)**: 2D/3D architectural drafting workspace with interactive screenshot gallery modal.
    - **Cloudflare R2 Asset Hub**: S3-compatible, zero-egress document distribution.
    - **Developer Automation CLI**: Cross-platform automation toolchain.

@@ -73,23 +73,6 @@ export const LiveProduction: React.FC = () => {
                   <span>HDE Directory &amp; Estimator</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-muted" aria-hidden="true" />
                 </a>
-
-                <a
-                  href="https://wallpaint.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-4 min-h-[44px] py-2.5 bg-bg text-ink border border-line hover:border-line-strong font-mono uppercase text-[11px] tracking-[0.12em] font-semibold hover:bg-bg-sunken transition-colors"
-                >
-                  <img
-                    src="/images/wall-paint-logo.png"
-                    alt=""
-                    width={20}
-                    height={20}
-                    className="w-5 h-5 rounded-sm object-contain bg-white/95 p-0.5 border border-line flex-shrink-0"
-                  />
-                  <span>Wall Paint AI</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-muted" aria-hidden="true" />
-                </a>
               </div>
             </div>
 

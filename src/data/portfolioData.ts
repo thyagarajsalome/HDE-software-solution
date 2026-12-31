@@ -94,7 +94,7 @@ export const projectsData: Project[] = [
     tags: ['Computer Vision', 'Generative AI', 'React', 'Firebase', 'CSS Masking'],
     image: '/images/portfolio/Doors and windows.webp',
     appLogo: '/images/wall-paint-logo.png',
-    webLink: 'https://wallpaint.in/',
+    webLink: null,
     playStoreLink: null,
     orderType: 'ai-web'
   },

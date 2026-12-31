@@ -90,12 +90,7 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a
-                  href="https://wallpaint.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-ink transition-colors inline-flex items-center gap-1.5"
-                >
+                <a href="#portfolio" className="hover:text-ink transition-colors inline-flex items-center gap-1.5">
                   <img
                     src="/images/wall-paint-logo.png"
                     alt=""
@@ -105,7 +100,6 @@ export const Footer: React.FC = () => {
                     className="w-3.5 h-3.5 rounded-sm object-contain bg-white/90"
                   />
                   <span>Wall Paint AI Visualizer</span>
-                  <ArrowUpRight className="w-3 h-3 text-faint" aria-hidden="true" />
                 </a>
               </li>
               <li>
