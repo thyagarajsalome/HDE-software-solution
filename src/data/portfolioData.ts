@@ -77,28 +77,6 @@ export const projectsData: Project[] = [
     orderType: 'desktop-cad'
   },
   {
-    id: 'wall-paint-ai',
-    title: 'Wall Paint AI',
-    tagline: 'Real-Time Surface Color Visualization',
-    category: 'ai',
-    categoryLabel: 'AI & Web',
-    iconLetter: 'WP',
-    iconGradient: 'from-amber-500 to-orange-500',
-    description: 'An AI-driven web application for instant room wall recoloring. Uses computer vision edge detection combined with custom CSS masking algorithms to achieve photo-realistic color rendering that respects natural room lighting, shadows, and textures.',
-    highlights: [
-      'Edge detection algorithms for automatic wall segmentation',
-      'Realistic blending mode preserving shadows and natural depth',
-      'Instant color palette comparison engine',
-      'Deployed for fast consumer and contractor visualization'
-    ],
-    tags: ['Computer Vision', 'Generative AI', 'React', 'Firebase', 'CSS Masking'],
-    image: '/images/portfolio/Doors and windows.webp',
-    appLogo: '/images/wall-paint-logo.png',
-    webLink: null,
-    playStoreLink: null,
-    orderType: 'ai-web'
-  },
-  {
     id: 'hde-cloud-r2',
     title: 'HDE Cloud Asset & Document Hub',
     tagline: 'High-Throughput Storage & Automated PDF Generation',

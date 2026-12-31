@@ -92,19 +92,6 @@ export const Footer: React.FC = () => {
               <li>
                 <a href="#portfolio" className="hover:text-ink transition-colors inline-flex items-center gap-1.5">
                   <img
-                    src="/images/wall-paint-logo.png"
-                    alt=""
-                    width={14}
-                    height={14}
-                    loading="lazy"
-                    className="w-3.5 h-3.5 rounded-sm object-contain bg-white/90"
-                  />
-                  <span>Wall Paint AI Visualizer</span>
-                </a>
-              </li>
-              <li>
-                <a href="#portfolio" className="hover:text-ink transition-colors inline-flex items-center gap-1.5">
-                  <img
                     src="/images/hde-icon.png"
                     alt=""
                     width={14}
