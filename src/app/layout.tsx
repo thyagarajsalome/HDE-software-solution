@@ -105,7 +105,7 @@ export default function RootLayout({
               logo: 'https://hde-software-solution.vercel.app/images/hde-tech-logo.svg',
               description:
                 'Custom web apps, mobile apps, AI tools, desktop CAD software, and managed cloud hosting.',
-              email: 'thyagaraja1983@gmail.com',
+              email: 'hdeadmin@gmail.com',
               telephone: '+919113989237',
               address: {
                 '@type': 'PostalAddress',

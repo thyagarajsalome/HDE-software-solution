@@ -133,7 +133,7 @@ export const TrustAndFaq: React.FC<TrustAndFaqProps> = ({ onSelectPackage }) => 
               <span>Chat on WhatsApp</span>
             </a>
             <a
-              href="mailto:thyagaraja1983@gmail.com?subject=Quick%2015-min%20project%20chat"
+              href="mailto:hdeadmin@gmail.com?subject=Quick%2015-min%20project%20chat"
               className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 h-10 rounded-full border border-line hover:bg-bg-sunken text-ink text-sm font-medium transition-colors whitespace-nowrap"
             >
               <Mail className="w-4 h-4 text-muted" aria-hidden="true" />

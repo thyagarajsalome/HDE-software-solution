@@ -194,7 +194,7 @@ ${description || 'Custom software project'}`;
       `Project Inquiry: ${selectedApps.join(', ') || 'Custom Software'} - ${clientName || 'New inquiry'}`
     );
     const body = encodeURIComponent(specText);
-    window.location.href = `mailto:thyagaraja1983@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:hdeadmin@gmail.com?subject=${subject}&body=${body}`;
   };
 
   const handleWhatsApp = (textOverride?: string) => {
@@ -690,8 +690,8 @@ ${description || 'Custom software project'}`;
 
             <p className="text-center text-xs sm:text-sm text-muted">
               No spam. Reply within 24 hours &middot;{' '}
-              <a href="mailto:thyagaraja1983@gmail.com" className="text-accent hover:underline">
-                thyagaraja1983@gmail.com
+              <a href="mailto:hdeadmin@gmail.com" className="text-accent hover:underline">
+                hdeadmin@gmail.com
               </a>{' '}
               &middot;{' '}
               <a href="tel:+919113989237" className="text-accent hover:underline">

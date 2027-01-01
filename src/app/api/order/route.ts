@@ -89,7 +89,7 @@ export async function POST(request: Request) {
     // Optional instant email notification via Resend (no extra dependency required)
     let notifiedByEmail = false;
     const resendApiKey = process.env.RESEND_API_KEY;
-    const notifyEmail = process.env.ORDER_NOTIFY_EMAIL || 'thyagaraja1983@gmail.com';
+    const notifyEmail = process.env.ORDER_NOTIFY_EMAIL || 'hdeadmin@gmail.com';
     const fromEmail = process.env.RESEND_FROM_EMAIL || 'HDE Software Solutions <onboarding@resend.dev>';
 
     if (resendApiKey) {
@@ -146,7 +146,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error('Error handling order inquiry:', error);
     return NextResponse.json(
-      { error: 'Failed to process inquiry. Please email thyagaraja1983@gmail.com directly.' },
+      { error: 'Failed to process inquiry. Please email hdeadmin@gmail.com directly.' },
       { status: 500 }
     );
   }

@@ -127,8 +127,8 @@ export const Footer: React.FC = () => {
             <h3 className="font-display font-semibold text-ink">Contact</h3>
             <ul className="space-y-2">
               <li>
-                <a href="mailto:thyagaraja1983@gmail.com" className="hover:text-ink transition-colors">
-                  thyagaraja1983@gmail.com
+                <a href="mailto:hdeadmin@gmail.com" className="hover:text-ink transition-colors">
+                  hdeadmin@gmail.com
                 </a>
               </li>
               <li>
