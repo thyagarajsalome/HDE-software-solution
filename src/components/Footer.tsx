@@ -68,6 +68,25 @@ export const Footer: React.FC = () => {
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
                 </a>
               </li>
+              <li>
+                <a
+                  href="https://www.convertpdftojpg.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-ink transition-colors inline-flex items-center gap-2"
+                >
+                  <img
+                    src="/images/desipdf-icon.svg"
+                    alt=""
+                    width={18}
+                    height={18}
+                    loading="lazy"
+                    className="w-[18px] h-[18px] rounded object-contain"
+                  />
+                  <span>DesiPDF</span>
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                </a>
+              </li>
             </ul>
           </div>
 

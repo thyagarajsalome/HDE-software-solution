@@ -49,6 +49,23 @@ export const LiveProduction: React.FC = () => {
             <span>HDE Directory &amp; Estimator</span>
             <ExternalLink className="w-3.5 h-3.5 text-muted" aria-hidden="true" />
           </a>
+
+          <a
+            href="https://www.convertpdftojpg.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2.5 pl-2 pr-4 py-1.5 min-h-[44px] rounded-full bg-bg border border-line hover:border-line-strong hover:shadow-card transition-all text-sm font-medium text-ink"
+          >
+            <img
+              src="/images/desipdf-icon.svg"
+              alt=""
+              width={28}
+              height={28}
+              className="w-7 h-7 rounded-full object-contain flex-shrink-0"
+            />
+            <span>DesiPDF</span>
+            <ExternalLink className="w-3.5 h-3.5 text-muted" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>
