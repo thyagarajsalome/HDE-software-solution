@@ -66,7 +66,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
           <a
             href="#"
             className="inline-flex items-center rounded-lg px-1 py-1 hover:opacity-90 transition-opacity"
-            aria-label="HDE Software Studio Home"
+            aria-label="HDE Software Solutions Home"
           >
             <HDELogo size={32} />
           </a>

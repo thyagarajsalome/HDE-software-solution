@@ -12,12 +12,12 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'HDE Software Studio — Simple, Custom Software Engineering',
+  title: 'HDE Software Solutions — Simple, Custom Software Engineering',
   description:
     'We design, build, and host custom web apps, mobile apps, AI tools, and desktop software—from idea to launch and ongoing support.',
   keywords: [
     'HDE',
-    'HDE Software Studio',
+    'HDE Software Solutions',
     'Custom Software',
     'Web Apps',
     'Mobile Apps',
@@ -25,20 +25,20 @@ export const metadata: Metadata = {
     'Desktop CAD Software',
     'Cloud Hosting',
   ],
-  authors: [{ name: 'HDE Software Studio' }],
+  authors: [{ name: 'HDE Software Solutions' }],
   metadataBase: new URL('https://hde-software-solution.vercel.app'),
   openGraph: {
-    title: 'HDE Software Studio — Simple, Custom Software Engineering',
+    title: 'HDE Software Solutions — Simple, Custom Software Engineering',
     description:
       'Custom web apps, mobile apps, AI tools, and desktop software built from idea to launch.',
     url: 'https://hde-software-solution.vercel.app',
-    siteName: 'HDE Software Studio',
+    siteName: 'HDE Software Solutions',
     images: [
       {
         url: '/images/hde-logo-full.png',
         width: 1200,
         height: 630,
-        alt: 'HDE Software Studio',
+        alt: 'HDE Software Solutions',
       },
     ],
     locale: 'en_US',
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'HDE Software Studio — Simple, Custom Software Engineering',
+    title: 'HDE Software Solutions — Simple, Custom Software Engineering',
     description:
       'Custom web apps, mobile apps, AI tools, and desktop software built from idea to launch.',
     images: ['/images/hde-logo-full.png'],
@@ -100,7 +100,7 @@ export default function RootLayout({
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'ProfessionalService',
-              name: 'HDE Software Studio',
+              name: 'HDE Software Solutions',
               url: 'https://hde-software-solution.vercel.app',
               logo: 'https://hde-software-solution.vercel.app/images/hde-tech-logo.svg',
               description:

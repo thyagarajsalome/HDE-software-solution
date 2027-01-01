@@ -8,7 +8,7 @@ export const Footer: React.FC = () => {
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-line">
           <div className="space-y-3">
-            <a href="#" className="inline-block" aria-label="HDE Software Studio Home">
+            <a href="#" className="inline-block" aria-label="HDE Software Solutions Home">
               <HDELogo size={32} />
             </a>
             <p className="text-sm text-muted leading-relaxed max-w-xs">
@@ -142,7 +142,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-muted">
-          <span>&copy; {new Date().getFullYear()} HDE Software Studio</span>
+          <span>&copy; {new Date().getFullYear()} HDE Software Solutions</span>
           <a href="#" className="hover:text-ink transition-colors">
             Back to top
           </a>

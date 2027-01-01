@@ -23,7 +23,7 @@ export const HDELogo: React.FC<HDELogoProps> = ({
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden={showText ? true : undefined}
           role={showText ? undefined : 'img'}
-          aria-label={showText ? undefined : 'HDE Software Studio'}
+          aria-label={showText ? undefined : 'HDE Software Solutions'}
           className="w-full h-full"
         >
           <rect x="6" y="6" width="88" height="88" rx="22" fill="#1a73e8" />
@@ -57,7 +57,7 @@ export const HDELogo: React.FC<HDELogoProps> = ({
             HDE
           </span>
           <span className="font-sans font-normal text-sm sm:text-base text-muted">
-            Studio
+            Solutions
           </span>
         </span>
       )}

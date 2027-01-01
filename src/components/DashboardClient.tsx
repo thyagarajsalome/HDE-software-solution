@@ -170,7 +170,7 @@ export const DashboardClient: React.FC<DashboardClientProps> = ({
       <header className="border-b border-line bg-bg sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[64px] py-2 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <Link href="/" aria-label="HDE Software Studio Home">
+            <Link href="/" aria-label="HDE Software Solutions Home">
               <HDELogo size={32} />
             </Link>
             <span className="hidden sm:inline text-xs font-medium px-2.5 py-1 rounded-full bg-accent-soft text-accent-ink">

@@ -113,7 +113,7 @@ export const TrustAndFaq: React.FC<TrustAndFaqProps> = ({ onSelectPackage }) => 
                 Talk directly with the builder
               </h3>
               <p className="text-sm text-muted leading-relaxed mt-1">
-                I&apos;m <strong className="text-ink font-medium">Thyagaraja</strong>, founder and lead engineer at HDE Studio. When you reach out, I review your project personally and give you a straight answer within 24 hours.
+                I&apos;m <strong className="text-ink font-medium">Thyagaraja</strong>, founder and lead engineer at HDE Software Solutions. When you reach out, I review your project personally and give you a straight answer within 24 hours.
               </p>
               <p className="text-xs text-muted mt-2 inline-flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5" aria-hidden="true" />

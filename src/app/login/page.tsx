@@ -28,7 +28,7 @@ export default function LoginPage({ searchParams }: LoginPageProps) {
     <div className="min-h-screen bg-bg-raised text-ink flex flex-col">
       <header className="border-b border-line bg-bg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[64px] flex items-center justify-between">
-          <Link href="/" aria-label="HDE Software Studio Home">
+          <Link href="/" aria-label="HDE Software Solutions Home">
             <HDELogo size={32} />
           </Link>
           <Link

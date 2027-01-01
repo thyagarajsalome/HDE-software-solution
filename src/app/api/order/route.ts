@@ -90,7 +90,7 @@ export async function POST(request: Request) {
     let notifiedByEmail = false;
     const resendApiKey = process.env.RESEND_API_KEY;
     const notifyEmail = process.env.ORDER_NOTIFY_EMAIL || 'thyagaraja1983@gmail.com';
-    const fromEmail = process.env.RESEND_FROM_EMAIL || 'HDE Studio <onboarding@resend.dev>';
+    const fromEmail = process.env.RESEND_FROM_EMAIL || 'HDE Software Solutions <onboarding@resend.dev>';
 
     if (resendApiKey) {
       try {
