@@ -7,7 +7,7 @@ import { AlertCircle, CheckCircle2, Eye, EyeOff } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { getSupabaseConfig } from '@/lib/supabase/config';
 
-type AuthMode = 'signin' | 'signup' | 'magic';
+type AuthMode = 'signin' | 'signup';
 
 interface AuthFormProps {
   initialError?: string | null;
@@ -49,7 +49,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
       return;
     }
 
-    if (mode !== 'magic' && password.length < 8) {
+    if (password.length < 8) {
       setErrorMsg('Password must be at least 8 characters long.');
       return;
     }
@@ -68,7 +68,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
         }
         router.push(nextPath);
         router.refresh();
-      } else if (mode === 'signup') {
+      } else {
         const origin = window.location.origin;
         const { data, error } = await supabase.auth.signUp({
           email: trimmedEmail,
@@ -90,19 +90,6 @@ export const AuthForm: React.FC<AuthFormProps> = ({
             'Account created. Check your inbox for a confirmation link to finish signing in.'
           );
         }
-      } else {
-        const origin = window.location.origin;
-        const { error } = await supabase.auth.signInWithOtp({
-          email: trimmedEmail,
-          options: {
-            emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent(nextPath)}`,
-          },
-        });
-        if (error) {
-          setErrorMsg(error.message);
-          return;
-        }
-        setInfoMsg('Magic link sent. Check your email to sign in.');
       }
     } finally {
       setIsLoading(false);
@@ -132,11 +119,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
   return (
     <div className="rounded-3xl border border-line bg-bg shadow-card p-6 sm:p-9 max-w-md w-full mx-auto text-left">
       <h1 className="font-display font-semibold text-2xl sm:text-3xl tracking-tight text-ink mb-2">
-        {mode === 'signin'
-          ? 'Sign in'
-          : mode === 'signup'
-          ? 'Create account'
-          : 'Email sign-in link'}
+        {mode === 'signin' ? 'Sign in' : 'Create account'}
       </h1>
       <p className="text-sm text-muted mb-6">
         View your saved project requests and submit new ones.
@@ -159,13 +142,12 @@ export const AuthForm: React.FC<AuthFormProps> = ({
       <div
         role="group"
         aria-label="Authentication mode"
-        className="grid grid-cols-3 gap-1 p-1 rounded-full bg-bg-sunken mb-6"
+        className="grid grid-cols-2 gap-1 p-1 rounded-full bg-bg-sunken mb-6"
       >
         {(
           [
             { id: 'signin', label: 'Sign in' },
             { id: 'signup', label: 'Sign up' },
-            { id: 'magic', label: 'Magic link' },
           ] as { id: AuthMode; label: string }[]
         ).map((tab) => (
           <button
@@ -177,7 +159,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
               setErrorMsg(null);
               setInfoMsg(null);
             }}
-            className={`min-h-[38px] rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+            className={`min-h-[38px] rounded-full text-sm font-medium transition-all cursor-pointer ${
               mode === tab.id
                 ? 'bg-bg text-ink shadow-sm'
                 : 'text-muted hover:text-ink'
@@ -238,11 +220,11 @@ export const AuthForm: React.FC<AuthFormProps> = ({
             name="email"
             type="email"
             inputMode="email"
-            autoComplete={mode === 'magic' ? 'email' : 'username'}
+            autoComplete="username"
             autoCorrect="off"
             autoCapitalize="none"
             spellCheck={false}
-            enterKeyHint={mode === 'magic' ? 'done' : 'next'}
+            enterKeyHint="next"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -251,48 +233,46 @@ export const AuthForm: React.FC<AuthFormProps> = ({
           />
         </div>
 
-        {mode !== 'magic' && (
-          <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <label htmlFor="auth-password" className="block text-sm font-medium text-ink">
-                Password
-              </label>
-              <span className="text-xs text-muted">At least 8 characters</span>
-            </div>
-            <div className="relative flex items-center">
-              <input
-                id="auth-password"
-                name="password"
-                type={showPassword ? 'text' : 'password'}
-                autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                minLength={8}
-                enterKeyHint="done"
-                required
-                aria-describedby="auth-password-visibility-note"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter password"
-                className="w-full min-h-[48px] rounded-xl bg-bg border border-line-strong text-ink text-base sm:text-sm px-3.5 py-2.5 pr-12 focus:border-accent transition-colors"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((prev) => !prev)}
-                aria-pressed={showPassword}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute right-1.5 w-9 h-9 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-bg-sunken cursor-pointer"
-              >
-                {showPassword ? (
-                  <EyeOff className="w-4 h-4" aria-hidden="true" />
-                ) : (
-                  <Eye className="w-4 h-4" aria-hidden="true" />
-                )}
-              </button>
-            </div>
-            <span id="auth-password-visibility-note" className="visually-hidden">
-              Warning: showing password displays characters visibly on screen.
-            </span>
+        <div>
+          <div className="flex items-center justify-between mb-1.5">
+            <label htmlFor="auth-password" className="block text-sm font-medium text-ink">
+              Password
+            </label>
+            <span className="text-xs text-muted">At least 8 characters</span>
           </div>
-        )}
+          <div className="relative flex items-center">
+            <input
+              id="auth-password"
+              name="password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+              minLength={8}
+              enterKeyHint="done"
+              required
+              aria-describedby="auth-password-visibility-note"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter password"
+              className="w-full min-h-[48px] rounded-xl bg-bg border border-line-strong text-ink text-base sm:text-sm px-3.5 py-2.5 pr-12 focus:border-accent transition-colors"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-pressed={showPassword}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="absolute right-1.5 w-9 h-9 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-bg-sunken cursor-pointer"
+            >
+              {showPassword ? (
+                <EyeOff className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <Eye className="w-4 h-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+          <span id="auth-password-visibility-note" className="visually-hidden">
+            Warning: showing password displays characters visibly on screen.
+          </span>
+        </div>
 
         <button
           type="submit"
@@ -303,9 +283,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
             ? 'Please wait...'
             : mode === 'signin'
             ? 'Sign in'
-            : mode === 'signup'
-            ? 'Create account'
-            : 'Send magic link'}
+            : 'Create account'}
         </button>
       </form>
 

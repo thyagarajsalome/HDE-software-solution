@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { ArrowRight, ExternalLink, Eye, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, ExternalLink, Eye, CheckCircle2, ChevronDown, Globe } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
 import { Project, ProjectCategory } from '../types';
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
@@ -139,7 +139,6 @@ export const Projects: React.FC<ProjectsProps> = ({ onOpenGallery, onOrderApp })
 
         <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProjects.map((project) => {
-            const liveUrl = project.playStoreLink || project.webLink;
             return (
               <article
                 key={project.id}
@@ -186,7 +185,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onOpenGallery, onOrderApp })
                     </div>
                   )}
 
-                  <div className="flex flex-wrap gap-1.5 mb-5">
+                  <div className="flex flex-wrap gap-1.5 mb-4">
                     {project.tags.map((tech) => (
                       <span
                         key={tech}
@@ -196,17 +195,82 @@ export const Projects: React.FC<ProjectsProps> = ({ onOpenGallery, onOrderApp })
                       </span>
                     ))}
                   </div>
+
+                  {project.regionLinks && project.regionLinks.length > 0 && (
+                    <div className="mb-4 rounded-xl bg-accent-soft/50 border border-accent/20 p-3 space-y-2">
+                      <div className="flex items-center gap-1.5 text-xs font-medium text-accent-ink">
+                        <Globe className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
+                        <span>Domain-separated by region</span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.regionLinks.map((region) => (
+                          <a
+                            key={region.url}
+                            href={region.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-bg border border-line hover:border-accent text-xs font-medium text-ink transition-colors"
+                          >
+                            <span>{region.label}</span>
+                            <ExternalLink className="w-3 h-3 text-muted" aria-hidden="true" />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {project.caseStudy && (
+                    <details className="group/case mb-4 rounded-xl bg-bg-raised border border-line/70 px-3.5 py-2.5">
+                      <summary className="flex items-center justify-between gap-2 text-xs sm:text-sm font-medium text-ink cursor-pointer select-none">
+                        <span>Read case study</span>
+                        <ChevronDown
+                          className="w-4 h-4 text-muted transition-transform duration-200 group-open/case:rotate-180 flex-shrink-0"
+                          aria-hidden="true"
+                        />
+                      </summary>
+                      <dl className="mt-2.5 space-y-2 text-xs sm:text-sm border-t border-line/70 pt-2.5">
+                        <div>
+                          <dt className="font-medium text-ink">Problem</dt>
+                          <dd className="text-muted leading-relaxed">{project.caseStudy.problem}</dd>
+                        </div>
+                        <div>
+                          <dt className="font-medium text-ink">Built</dt>
+                          <dd className="text-muted leading-relaxed">{project.caseStudy.solution}</dd>
+                        </div>
+                        <div>
+                          <dt className="font-medium text-ink">Result</dt>
+                          <dd className="text-muted leading-relaxed">{project.caseStudy.result}</dd>
+                        </div>
+                      </dl>
+                    </details>
+                  )}
                 </div>
 
                 <div className="pt-4 border-t border-line/80 flex flex-wrap items-center gap-2">
-                  {liveUrl && (
+                  {project.webLink && (
                     <a
-                      href={liveUrl}
+                      href={project.webLink}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-1.5 px-4 h-10 rounded-full bg-invert-bg hover:bg-accent-hover text-invert-fg text-sm font-medium transition-colors active:scale-[0.98]"
                     >
-                      <span>Open live</span>
+                      <span>Web app</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+
+                  {project.playStoreLink && (
+                    <a
+                      href={project.playStoreLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center justify-center gap-1.5 px-4 h-10 rounded-full text-sm font-medium transition-colors active:scale-[0.98] ${
+                        project.webLink
+                          ? 'border border-line hover:border-line-strong bg-bg hover:bg-bg-sunken text-ink'
+                          : 'bg-invert-bg hover:bg-accent-hover text-invert-fg'
+                      }`}
+                    >
+                      <span>Play Store</span>
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                   )}

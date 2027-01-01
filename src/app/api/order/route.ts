@@ -4,6 +4,19 @@ import { createClient } from '@/lib/supabase/server';
 export async function POST(request: Request) {
   try {
     const data = await request.json();
+
+    // Honeypot field for open-form spam bots (hidden with aria-hidden & tabindex=-1)
+    if (typeof data.website === 'string' && data.website.trim().length > 0) {
+      return NextResponse.json({
+        success: true,
+        savedToDatabase: false,
+        notifiedByEmail: false,
+        orderId: null,
+        message: 'Thank you for your inquiry.',
+        receivedAt: new Date().toISOString(),
+      });
+    }
+
     const name = String(data.name || data.clientName || 'Anonymous Client').trim().slice(0, 120);
     const email = String(data.email || data.clientEmail || '').trim().slice(0, 160);
     const phone = String(data.phone || data.clientPhone || '').trim().slice(0, 40);
@@ -73,13 +86,61 @@ export async function POST(request: Request) {
       }
     }
 
+    // Optional instant email notification via Resend (no extra dependency required)
+    let notifiedByEmail = false;
+    const resendApiKey = process.env.RESEND_API_KEY;
+    const notifyEmail = process.env.ORDER_NOTIFY_EMAIL || 'thyagaraja1983@gmail.com';
+    const fromEmail = process.env.RESEND_FROM_EMAIL || 'HDE Studio <onboarding@resend.dev>';
+
+    if (resendApiKey) {
+      try {
+        const summaryLines = [
+          `New project inquiry from ${name} (${email})`,
+          phone ? `Phone / WhatsApp: ${phone}` : null,
+          `Timeline: ${timeline}`,
+          `Apps: ${apps.join(', ') || 'Custom Application'}`,
+          `Scope: ${scopes.join(', ') || 'Not specified'}`,
+          orderId ? `Reference ID: ${orderId}` : null,
+          '',
+          'Summary:',
+          description || 'No additional notes provided.',
+        ]
+          .filter((line): line is string => line !== null)
+          .join('\n');
+
+        const emailRes = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${resendApiKey}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            from: fromEmail,
+            to: [notifyEmail],
+            reply_to: email,
+            subject: `New HDE Inquiry: ${apps[0] || 'Custom Software'} — ${name}`,
+            text: summaryLines,
+          }),
+        });
+
+        if (emailRes.ok) {
+          notifiedByEmail = true;
+        } else {
+          console.error('Resend notification failed with status:', emailRes.status);
+        }
+      } catch (emailErr) {
+        console.error('Resend notification error:', emailErr);
+      }
+    }
+
     return NextResponse.json({
       success: true,
       savedToDatabase,
+      notifiedByEmail,
       orderId,
       message: savedToDatabase
-        ? 'Your project inquiry has been saved to our engineering database.'
-        : 'Your project inquiry has been compiled. Add Supabase environment variables to persist inquiries in Postgres.',
+        ? 'Your request has been saved. We will reply within 24 hours.'
+        : 'Could not save to the database right now. Please send your request via WhatsApp or email.',
       receivedAt: new Date().toISOString(),
     });
   } catch (error) {

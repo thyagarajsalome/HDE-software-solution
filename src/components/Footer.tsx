@@ -32,7 +32,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2">
               <li>
                 <a
-                  href="https://play.google.com/store/apps/details?id=com.aihomedecorator.twa"
+                  href="https://aihomedecorator.com/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-ink transition-colors inline-flex items-center gap-2"
@@ -45,13 +45,24 @@ export const Footer: React.FC = () => {
                     loading="lazy"
                     className="w-[18px] h-[18px] rounded object-contain bg-white"
                   />
-                  <span>AI Home Decorator</span>
+                  <span>AI Home Decorator (Web)</span>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
                 </a>
               </li>
               <li>
                 <a
-                  href="https://homedesignenglish.com/"
+                  href="https://play.google.com/store/apps/details?id=com.aihomedecorator.twa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-ink transition-colors inline-flex items-center gap-2 pl-[26px]"
+                >
+                  <span>AI Home Decorator (Play Store)</span>
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.homedesignenglish.com/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-ink transition-colors inline-flex items-center gap-2"
@@ -64,7 +75,29 @@ export const Footer: React.FC = () => {
                     loading="lazy"
                     className="w-[18px] h-[18px] rounded object-contain bg-white"
                   />
-                  <span>HDE Directory &amp; Estimator</span>
+                  <span>Home Design English (Global)</span>
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://us.homedesignenglish.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-ink transition-colors inline-flex items-center gap-2 pl-[26px]"
+                >
+                  <span>HDE USA</span>
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://dubai.homedesignenglish.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-ink transition-colors inline-flex items-center gap-2 pl-[26px]"
+                >
+                  <span>HDE Dubai / UAE</span>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
                 </a>
               </li>

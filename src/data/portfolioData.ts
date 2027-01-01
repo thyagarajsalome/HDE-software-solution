@@ -1,4 +1,4 @@
-import { Project, ServiceItem, LifecycleStep, TeamMemberRole } from '../types';
+import { Project, ServiceItem, LifecycleStep, TeamMemberRole, EngagementPackage, FaqItem } from '../types';
 
 export const projectsData: Project[] = [
   {
@@ -15,27 +15,42 @@ export const projectsData: Project[] = [
     tags: ['Gemini AI', 'React', 'Supabase', 'Mobile'],
     image: '/images/portfolio/hde-hero.png',
     appLogo: '/images/ai-home-decorator-logo.jpg',
-    webLink: 'https://aihomedecorator.com',
+    webLink: 'https://aihomedecorator.com/',
     playStoreLink: 'https://play.google.com/store/apps/details?id=com.aihomedecorator.twa',
     orderType: 'ai-mobile',
+    caseStudy: {
+      problem: 'Homeowners struggled to visualize room redesigns before spending on furniture or paint.',
+      solution: 'Built a web and Android TWA app with Gemini image-to-image styling, user auth, and galleries.',
+      result: 'Live on Google Play with 5,000+ installs and active global usage.',
+    },
   },
   {
     id: 'hde-directory-estimator',
     title: 'HDE Estimator & Directory',
-    tagline: 'Construction Cost & Pro Hub',
+    tagline: 'Multi-Region Construction & Real Estate Hub',
     category: 'saas',
-    categoryLabel: 'SaaS & Web',
+    categoryLabel: 'Multi-Region SaaS',
     iconLetter: 'HDE',
     iconGradient: 'from-blue-600 to-indigo-500',
     description:
-      'Calculates construction budgets, materials, and labor in real time alongside a verified contractor directory.',
-    highlights: ['Live web app & Play Store PWA'],
-    tags: ['React', 'TypeScript', 'Supabase', 'PWA'],
+      'Domain-separated web apps tailored to each region—local costs, real estate calculators, and verified directories for India, USA, and Dubai.',
+    highlights: ['3 domain-separated regional web apps + Play Store'],
+    tags: ['Multi-Domain', 'React', 'Supabase', 'PWA'],
     image: '/images/portfolio/hde-banner.png',
     appLogo: '/images/hde-directory-logo.png',
-    webLink: 'https://homedesignenglish.com/',
+    webLink: 'https://www.homedesignenglish.com/',
     playStoreLink: 'https://play.google.com/store/apps/details?id=in.toolwebsite.twa',
+    regionLinks: [
+      { label: 'India / Global', url: 'https://www.homedesignenglish.com/' },
+      { label: 'USA', url: 'https://us.homedesignenglish.com/' },
+      { label: 'Dubai / UAE', url: 'https://dubai.homedesignenglish.com/' },
+    ],
     orderType: 'saas',
+    caseStudy: {
+      problem: 'Construction costs, units, and real estate rules differ completely across countries.',
+      solution: 'Built dedicated subdomain web apps (main, us., dubai.) tailored to each regional market.',
+      result: 'Focused calculators and directories served cleanly per region, plus a Google Play PWA.',
+    },
   },
   {
     id: 'desipdf',
@@ -54,6 +69,11 @@ export const projectsData: Project[] = [
     webLink: 'https://www.convertpdftojpg.in/',
     playStoreLink: null,
     orderType: 'saas',
+    caseStudy: {
+      problem: 'Students and citizens had to upload sensitive IDs and exam photos to untrusted PDF sites.',
+      solution: 'Engineered browser-based PDF conversion, compression, photo resizing, and e-Aadhaar tools.',
+      result: 'Fast, free tools that process files 100% locally with zero server uploads.',
+    },
   },
   {
     id: 'hde-studio-cad',
@@ -81,6 +101,11 @@ export const projectsData: Project[] = [
     webLink: null,
     playStoreLink: null,
     orderType: 'desktop-cad',
+    caseStudy: {
+      problem: 'General CAD tools felt heavy for quick architectural floor plans and working sheets.',
+      solution: 'Built a lightweight Canvas 2D drafting workspace with custom furniture blocks and snapping.',
+      result: 'Exports crisp, print-ready monochrome vector PDF blueprints in seconds.',
+    },
   },
   {
     id: 'hde-cloud-r2',
@@ -291,4 +316,73 @@ export const industriesData: string[] = [
   'Real Estate',
   'Developer Tools',
   'Operations',
+];
+
+export const engagementPackagesData: EngagementPackage[] = [
+  {
+    id: 'audit-fix',
+    title: 'Bug Fix or Audit',
+    tagline: 'Fixed scope · Fast turnaround',
+    badge: 'Start small',
+    description: 'Best when you already have an app with bugs, slow pages, or deployment trouble.',
+    bullets: [
+      'Codebase review & clear fix list',
+      'Resolve stubborn bugs & broken flows',
+      'Speed, SEO & hosting cleanup',
+    ],
+    ctaLabel: 'Request an audit',
+    scopes: ['Existing Code Refactoring & Audit', 'Bug Fixing & Performance Optimization'],
+  },
+  {
+    id: 'custom-mvp',
+    title: 'Custom App Build',
+    tagline: 'Milestone-based quote',
+    badge: 'Most popular',
+    description: 'Go from an idea to a launched web app, mobile app, AI feature, or desktop tool.',
+    bullets: [
+      'Simple wireframes before coding',
+      'Weekly working demos you can test',
+      'Live deployment with full code ownership',
+    ],
+    ctaLabel: 'Plan your app',
+    appType: 'Full Stack SaaS',
+    scopes: ['From Scratch to Production'],
+  },
+  {
+    id: 'care-hosting',
+    title: 'Support & Hosting',
+    tagline: 'Flexible monthly plan',
+    badge: 'Ongoing care',
+    description: 'Keep your live app healthy, updated, backed up, and ready for real customers.',
+    bullets: [
+      'Managed cloud hosting & SSL',
+      'Security & dependency updates',
+      'Priority fixes & small enhancements',
+    ],
+    ctaLabel: 'Ask about support',
+    scopes: ['Cloud Hosting & Maintenance (24/7)', 'Bug Fixing & Performance Optimization'],
+  },
+];
+
+export const faqData: FaqItem[] = [
+  {
+    question: 'Who owns the source code?',
+    answer:
+      'You do. Once the agreed work is complete and settled, we hand over the full repository, credentials, and deployment access.',
+  },
+  {
+    question: 'How long does a typical project take?',
+    answer:
+      'Bug fixes and audits usually take a few days to two weeks. A focused custom web or mobile MVP typically ships in 3 to 6 weeks depending on scope.',
+  },
+  {
+    question: 'How much does a custom app cost?',
+    answer:
+      'Every project is scoped honestly after a short chat. Smaller fixes use a fixed price, full builds use milestone pricing, and support is a simple monthly plan—no hidden retainers.',
+  },
+  {
+    question: 'How do we communicate during the build?',
+    answer:
+      'You talk directly with the engineer building your app over WhatsApp, email, or a quick call, with regular live preview links so there are no surprises.',
+  },
 ];

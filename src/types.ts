@@ -1,5 +1,11 @@
 export type ProjectCategory = 'all' | 'ai' | 'desktop' | 'saas' | 'backend' | 'cli';
 
+export interface CaseStudy {
+  problem: string;
+  solution: string;
+  result: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -16,7 +22,9 @@ export interface Project {
   appLogo?: string;
   webLink?: string | null;
   playStoreLink?: string | null;
+  regionLinks?: { label: string; url: string }[];
   orderType: string;
+  caseStudy?: CaseStudy;
 }
 
 export interface ServiceItem {
@@ -42,4 +50,21 @@ export interface TeamMemberRole {
   role: string;
   focus: string;
   description: string;
+}
+
+export interface EngagementPackage {
+  id: string;
+  title: string;
+  tagline: string;
+  badge: string;
+  description: string;
+  bullets: string[];
+  ctaLabel: string;
+  appType?: string;
+  scopes: string[];
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
 }

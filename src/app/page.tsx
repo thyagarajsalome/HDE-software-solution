@@ -9,10 +9,11 @@ import { Projects } from '@/components/Projects';
 import { Process } from '@/components/Process';
 import { Philosophy } from '@/components/Philosophy';
 import { TeamAbout } from '@/components/TeamAbout';
+import { TrustAndFaq } from '@/components/TrustAndFaq';
 import { OrderConfigurator } from '@/components/OrderConfigurator';
 import { GalleryModal } from '@/components/GalleryModal';
 import { Footer } from '@/components/Footer';
-import { Project, ServiceItem } from '@/types';
+import { Project, ServiceItem, EngagementPackage } from '@/types';
 
 const SERVICE_TO_ORDER_MAP: Record<string, { appType?: string; scopes?: string[] }> = {
   'web-saas': { appType: 'Full Stack SaaS' },
@@ -130,6 +131,18 @@ export default function Home() {
     scrollToOrder();
   };
 
+  const handleSelectPackage = (pkg: EngagementPackage) => {
+    if (pkg.appType) {
+      setOrderAppType(pkg.appType);
+    }
+    setOrderScopes(pkg.scopes);
+    setOrderDescription(
+      `I'm interested in "${pkg.title}". Here's a quick summary of what I need:\n`
+    );
+    setOrderRequestKey((k) => k + 1);
+    scrollToOrder();
+  };
+
   return (
     <div className="min-h-screen bg-bg text-ink font-sans transition-colors duration-150">
       <Navbar isDark={isDark} toggleTheme={toggleTheme} />
@@ -142,6 +155,7 @@ export default function Home() {
         <Process />
         <Philosophy />
         <TeamAbout />
+        <TrustAndFaq onSelectPackage={handleSelectPackage} />
         <OrderConfigurator
           initialDescription={orderDescription}
           initialAppType={orderAppType}

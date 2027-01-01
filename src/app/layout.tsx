@@ -94,6 +94,39 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap"
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'ProfessionalService',
+              name: 'HDE Software Studio',
+              url: 'https://hde-software-solution.vercel.app',
+              logo: 'https://hde-software-solution.vercel.app/images/hde-tech-logo.svg',
+              description:
+                'Custom web apps, mobile apps, AI tools, desktop CAD software, and managed cloud hosting.',
+              email: 'thyagaraja1983@gmail.com',
+              telephone: '+919113989237',
+              address: {
+                '@type': 'PostalAddress',
+                addressLocality: 'Bengaluru',
+                addressCountry: 'IN',
+              },
+              founder: {
+                '@type': 'Person',
+                name: 'Thyagaraja',
+              },
+              areaServed: 'Worldwide',
+              serviceType: [
+                'Web Application Development',
+                'Mobile App Development',
+                'AI Integration',
+                'Desktop & CAD Software',
+                'Cloud Hosting & Maintenance',
+              ],
+            }),
+          }}
+        />
       </head>
       <body className="bg-bg text-ink antialiased selection:bg-accent-soft selection:text-accent-ink min-h-screen">
         {children}
