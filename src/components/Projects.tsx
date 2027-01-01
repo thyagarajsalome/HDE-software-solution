@@ -149,7 +149,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onOpenGallery, onOrderApp })
                   {/* Header with optional official logo */}
                   <div className="flex items-start gap-3.5 mb-4">
                     {project.appLogo ? (
-                      <div className="w-12 h-12 rounded-xl border border-line bg-bg-raised p-1 flex items-center justify-center flex-shrink-0">
+                      <div className="w-12 h-12 rounded-xl border border-line bg-white p-1 flex items-center justify-center flex-shrink-0">
                         <img
                           src={project.appLogo}
                           alt={`${project.title} logo`}

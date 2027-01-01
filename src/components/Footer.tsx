@@ -43,7 +43,7 @@ export const Footer: React.FC = () => {
                     width={18}
                     height={18}
                     loading="lazy"
-                    className="w-[18px] h-[18px] rounded object-cover"
+                    className="w-[18px] h-[18px] rounded object-contain bg-white"
                   />
                   <span>AI Home Decorator</span>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />

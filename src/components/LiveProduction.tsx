@@ -26,7 +26,7 @@ export const LiveProduction: React.FC = () => {
               alt=""
               width={28}
               height={28}
-              className="w-7 h-7 rounded-full object-cover flex-shrink-0"
+              className="w-7 h-7 rounded-full object-contain bg-white p-0.5 border border-line/60 flex-shrink-0"
             />
             <span>AI Home Decorator</span>
             <span className="text-xs text-muted font-normal">5K+ installs</span>
