@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Sun, Moon, Menu, X, ArrowUpRight } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Sun, Moon, Menu, X } from 'lucide-react';
 import { HDELogo } from './HDELogo';
 import { AuthNavControl } from './AuthNavControl';
 
@@ -10,181 +10,154 @@ interface NavbarProps {
   toggleTheme: () => void;
 }
 
+const navLinks = [
+  { href: '#services', label: 'Services' },
+  { href: '#portfolio', label: 'Work' },
+  { href: '#lifecycle', label: 'How we work' },
+  { href: '#team', label: 'Team' },
+];
+
 export const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  // Fallback for browsers without CSS scroll-state container queries
+  useEffect(() => {
+    if (typeof window === 'undefined' || !headerRef.current) return;
+    if (typeof CSS !== 'undefined' && CSS.supports?.('container-type', 'scroll-state')) {
+      return;
+    }
+
+    const bar = headerRef.current;
+    let lastY = window.scrollY;
+
+    const onScroll = () => {
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const y = Math.max(0, Math.min(window.scrollY, maxScroll));
+      if (y === lastY) return;
+      bar.classList.toggle('is-hidden', y > lastY && y > bar.offsetHeight);
+      lastY = y;
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <>
       <a
         href="#main-content"
-        className="visually-hidden fixed top-3 left-3 z-50 bg-invert-bg text-invert-fg px-4 py-2 font-mono text-xs uppercase tracking-wider font-semibold border border-line"
+        className="visually-hidden fixed top-3 left-3 z-50 rounded-full bg-accent text-invert-fg px-5 py-2.5 text-sm font-medium shadow-card-hover"
       >
         Skip to main content
       </a>
 
-      {/* Top Announcement Bar - Studio HUD style */}
-      <div className="border-b border-line bg-bg-raised text-muted text-[11px] font-mono uppercase tracking-[0.12em] py-2 px-4 transition-colors">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-center gap-2">
-            <span
-              aria-hidden="true"
-              className="inline-block w-2 h-2 rounded-full bg-emerald-500 radar-dot flex-shrink-0"
-            />
-            <span className="text-ink font-semibold">[SYS // ACTIVE]</span>
-            <span className="hidden sm:inline text-muted">&bull; ACCEPTING BESPOKE APPLICATION COMMISSIONS</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="hidden md:inline text-faint">CUSTOM ARCHITECTURE // SCRATCH TO CLOUD HOSTING</span>
-            <a
-              href="#order"
-              className="text-ink hover:text-accent font-semibold border-b border-line hover:border-ink transition-colors pb-0.5 inline-flex items-center gap-1"
-            >
-              <span>CONFIGURE APPLICATION</span>
-              <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Navigation Bar */}
-      <nav
-        aria-label="Primary"
-        className="sticky top-0 z-40 bg-bg/90 backdrop-blur-md border-b border-line transition-colors"
+      <header
+        ref={headerRef}
+        data-menu-open={mobileOpen ? 'true' : 'false'}
+        className="top-bar bg-bg/95 backdrop-blur-md border-b border-line transition-colors"
       >
-        <div className="px-4 sm:px-6 lg:px-8 min-h-[72px] py-2 flex items-center justify-between">
-          {/* Brand Logo */}
-          <a href="#" className="group flex items-center" aria-label="HDE Software Studio Home">
-            <HDELogo size={36} />
+        <nav
+          aria-label="Primary"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[64px] py-2 flex items-center justify-between gap-4"
+        >
+          {/* Left: Brand */}
+          <a
+            href="#"
+            className="inline-flex items-center rounded-lg px-1 py-1 hover:opacity-90 transition-opacity"
+            aria-label="HDE Software Studio Home"
+          >
+            <HDELogo size={32} />
           </a>
 
-          {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center gap-7 text-[11px] font-mono uppercase tracking-[0.14em]">
-            <a href="#services" className="text-muted hover:text-ink transition-colors py-1">
-              Services
-            </a>
-            <a href="#portfolio" className="text-muted hover:text-ink transition-colors flex items-center gap-1.5 py-1">
-              <span>Applications</span>
-              <span className="text-[9px] font-mono px-1.5 py-0.5 border border-accent/40 text-accent font-bold">
-                LIVE
-              </span>
-            </a>
-            <a href="#lifecycle" className="text-muted hover:text-ink transition-colors py-1">
-              Lifecycle
-            </a>
-            <a href="#team" className="text-muted hover:text-ink transition-colors py-1">
-              Team &amp; Scope
-            </a>
-            <a href="#philosophy" className="text-muted hover:text-ink transition-colors py-1">
-              Philosophy
-            </a>
+          {/* Center: Minimal primary links */}
+          <div className="hidden md:flex items-center gap-1">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="px-3.5 py-2 rounded-full text-sm font-medium text-muted hover:text-ink hover:bg-bg-sunken transition-colors inline-flex items-center"
+              >
+                {link.label}
+              </a>
+            ))}
           </div>
 
-          {/* Actions & CTA */}
-          <div className="flex items-center gap-2.5">
-            {/* Theme Toggle Button */}
+          {/* Right: Actions */}
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={toggleTheme}
-              className="min-w-[40px] min-h-[40px] border border-line hover:border-line-strong bg-bg-raised text-ink flex items-center justify-center transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-full hover:bg-bg-sunken text-muted hover:text-ink flex items-center justify-center transition-colors active:scale-95 cursor-pointer"
               aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
               aria-pressed={isDark}
               title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             >
               {isDark ? (
-                <Sun className="w-4 h-4 text-amber-400" aria-hidden="true" />
+                <Sun className="w-[18px] h-[18px]" aria-hidden="true" />
               ) : (
-                <Moon className="w-4 h-4 text-ink" aria-hidden="true" />
+                <Moon className="w-[18px] h-[18px]" aria-hidden="true" />
               )}
             </button>
 
-            {/* Client Portal / Login */}
             <AuthNavControl />
 
-            {/* Order App Invert CTA Button */}
             <a
               href="#order"
-              className="hidden sm:inline-flex items-center gap-2 px-4 min-h-[40px] border border-invert-bg bg-invert-bg text-invert-fg font-mono uppercase text-[11px] tracking-[0.14em] font-semibold hover:opacity-90 transition-opacity"
+              className="hidden sm:inline-flex items-center justify-center px-5 h-10 rounded-full bg-invert-bg hover:bg-accent-hover text-invert-fg text-sm font-medium transition-colors shadow-sm active:scale-[0.98]"
             >
-              <span>Order App</span>
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              Start a project
             </a>
 
-            {/* Mobile Menu Toggle */}
             <button
               type="button"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden min-w-[40px] min-h-[40px] border border-line text-ink flex items-center justify-center hover:bg-bg-raised cursor-pointer"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className="md:hidden w-10 h-10 rounded-full hover:bg-bg-sunken text-ink flex items-center justify-center transition-colors cursor-pointer"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
             >
               {mobileOpen ? (
-                <X className="w-4 h-4" aria-hidden="true" />
+                <X className="w-5 h-5" aria-hidden="true" />
               ) : (
-                <Menu className="w-4 h-4" aria-hidden="true" />
+                <Menu className="w-5 h-5" aria-hidden="true" />
               )}
             </button>
           </div>
-        </div>
+        </nav>
 
-        {/* Mobile Navigation Drawer */}
+        {/* Mobile Drawer */}
         {mobileOpen && (
           <div
             id="mobile-nav-drawer"
-            className="lg:hidden border-t border-line bg-bg px-6 py-6 space-y-4"
+            className="md:hidden border-t border-line bg-bg px-4 py-4 space-y-2 shadow-card"
           >
-            <div className="space-y-3 font-mono text-xs uppercase tracking-[0.14em]">
-              <a
-                href="#services"
-                onClick={() => setMobileOpen(false)}
-                className="block text-muted hover:text-ink py-2 border-b border-line"
-              >
-                [01] Services &amp; Capabilities
-              </a>
-              <a
-                href="#portfolio"
-                onClick={() => setMobileOpen(false)}
-                className="block text-muted hover:text-ink py-2 border-b border-line"
-              >
-                [02] Built Applications (Live)
-              </a>
-              <a
-                href="#lifecycle"
-                onClick={() => setMobileOpen(false)}
-                className="block text-muted hover:text-ink py-2 border-b border-line"
-              >
-                [03] End-to-End Lifecycle
-              </a>
-              <a
-                href="#team"
-                onClick={() => setMobileOpen(false)}
-                className="block text-muted hover:text-ink py-2 border-b border-line"
-              >
-                [04] Distributed Team
-              </a>
-              <a
-                href="#philosophy"
-                onClick={() => setMobileOpen(false)}
-                className="block text-muted hover:text-ink py-2 border-b border-line"
-              >
-                [05] Operational Principle (Yes/No)
-              </a>
+            <div className="space-y-1">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="block rounded-xl px-4 py-3 text-base font-medium text-ink hover:bg-bg-sunken transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
             </div>
 
-            <div className="pt-2 space-y-2">
+            <div className="pt-3 border-t border-line space-y-2">
               <a
                 href="#order"
                 onClick={() => setMobileOpen(false)}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-invert-bg text-invert-fg font-mono uppercase text-xs tracking-[0.14em] font-semibold text-center"
+                className="w-full inline-flex items-center justify-center rounded-full px-5 py-3 bg-invert-bg hover:bg-accent-hover text-invert-fg text-sm font-medium transition-colors"
               >
-                <span>Configure Application Order</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                Start a project
               </a>
               <AuthNavControl mobile onNavigate={() => setMobileOpen(false)} />
             </div>
           </div>
         )}
-      </nav>
+      </header>
     </>
   );
 };

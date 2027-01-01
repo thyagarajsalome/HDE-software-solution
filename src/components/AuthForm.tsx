@@ -3,15 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import {
-  ArrowUpRight,
-  AlertCircle,
-  CheckCircle2,
-  Eye,
-  EyeOff,
-  Lock,
-  Mail,
-} from 'lucide-react';
+import { AlertCircle, CheckCircle2, Eye, EyeOff } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { getSupabaseConfig } from '@/lib/supabase/config';
 
@@ -95,7 +87,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
           router.refresh();
         } else {
           setInfoMsg(
-            'Account created! Check your inbox for a confirmation link to finish signing in.'
+            'Account created. Check your inbox for a confirmation link to finish signing in.'
           );
         }
       } else {
@@ -110,7 +102,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
           setErrorMsg(error.message);
           return;
         }
-        setInfoMsg('Magic link sent! Open the sign-in link sent to your email address.');
+        setInfoMsg('Magic link sent. Check your email to sign in.');
       }
     } finally {
       setIsLoading(false);
@@ -121,7 +113,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
     setErrorMsg(null);
     const supabase = createClient();
     if (!supabase) {
-      setErrorMsg('Configure Supabase environment variables before enabling OAuth login.');
+      setErrorMsg('Configure Supabase environment variables before enabling Google sign-in.');
       return;
     }
 
@@ -138,55 +130,42 @@ export const AuthForm: React.FC<AuthFormProps> = ({
   };
 
   return (
-    <div className="border border-line bg-bg-raised p-6 sm:p-8 max-w-md w-full mx-auto text-left">
-      <div className="flex items-center justify-between pb-4 mb-6 border-b border-line">
-        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-          [ CLIENT PORTAL // AUTH ]
-        </span>
-        <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 border border-line text-accent">
-          {isConfigured ? 'SUPABASE READY' : 'SETUP NEEDED'}
-        </span>
-      </div>
-
-      <h1 className="font-display uppercase text-2xl sm:text-3xl font-bold tracking-tight text-ink mb-2">
+    <div className="rounded-3xl border border-line bg-bg shadow-card p-6 sm:p-9 max-w-md w-full mx-auto text-left">
+      <h1 className="font-display font-semibold text-2xl sm:text-3xl tracking-tight text-ink mb-2">
         {mode === 'signin'
-          ? 'Sign In To Studio'
+          ? 'Sign in'
           : mode === 'signup'
-          ? 'Create Client Account'
-          : 'Passwordless Sign In'}
+          ? 'Create account'
+          : 'Email sign-in link'}
       </h1>
-      <p className="font-sans text-xs sm:text-sm text-muted mb-6">
-        Access your submitted application blueprints, store new project specifications, and track status updates.
+      <p className="text-sm text-muted mb-6">
+        View your saved project requests and submit new ones.
       </p>
 
       {!isConfigured && (
         <div
           role="status"
-          className="mb-6 border border-amber-500/40 bg-bg-sunken p-3.5 font-mono text-[11px] text-ink space-y-1"
+          className="mb-6 rounded-2xl border border-warning/40 bg-bg-raised p-4 text-xs text-muted leading-relaxed"
         >
-          <div className="font-bold uppercase tracking-wider text-amber-500">
-            Supabase Env Variables Missing
-          </div>
-          <p className="text-muted font-sans text-xs leading-relaxed">
-            Copy <code>.env.example</code> to <code>.env.local</code> (and add the keys in Vercel Settings) with{' '}
-            <code>NEXT_PUBLIC_SUPABASE_URL</code> and{' '}
-            <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code>, then run the SQL in{' '}
-            <code>supabase/migrations/</code>.
+          <p className="font-medium text-warning mb-1">Supabase setup required</p>
+          <p>
+            Add <code>NEXT_PUBLIC_SUPABASE_URL</code> and{' '}
+            <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> to <code>.env.local</code> or Vercel.
           </p>
         </div>
       )}
 
-      {/* Mode Switch Tabs */}
+      {/* Mode Switch Pills */}
       <div
         role="group"
         aria-label="Authentication mode"
-        className="grid grid-cols-3 border border-line mb-6"
+        className="grid grid-cols-3 gap-1 p-1 rounded-full bg-bg-sunken mb-6"
       >
         {(
           [
-            { id: 'signin', label: 'Sign In' },
-            { id: 'signup', label: 'Sign Up' },
-            { id: 'magic', label: 'Magic Link' },
+            { id: 'signin', label: 'Sign in' },
+            { id: 'signup', label: 'Sign up' },
+            { id: 'magic', label: 'Magic link' },
           ] as { id: AuthMode; label: string }[]
         ).map((tab) => (
           <button
@@ -198,10 +177,10 @@ export const AuthForm: React.FC<AuthFormProps> = ({
               setErrorMsg(null);
               setInfoMsg(null);
             }}
-            className={`min-h-[40px] py-2 font-mono text-[11px] uppercase tracking-[0.12em] border-r last:border-r-0 border-line transition-colors cursor-pointer ${
+            className={`min-h-[38px] rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
               mode === tab.id
-                ? 'bg-invert-bg text-invert-fg font-semibold'
-                : 'bg-bg text-muted hover:text-ink'
+                ? 'bg-bg text-ink shadow-sm'
+                : 'text-muted hover:text-ink'
             }`}
           >
             {tab.label}
@@ -209,11 +188,10 @@ export const AuthForm: React.FC<AuthFormProps> = ({
         ))}
       </div>
 
-      {/* Status / Error Banner */}
       {errorMsg && (
         <div
           role="alert"
-          className="mb-5 border border-rose-500/60 bg-bg-sunken p-3 font-mono text-xs text-rose-500 flex items-start gap-2"
+          className="mb-5 rounded-2xl border border-danger/40 bg-bg-raised p-3.5 text-sm text-danger flex items-start gap-2"
         >
           <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" aria-hidden="true" />
           <span>{errorMsg}</span>
@@ -224,7 +202,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
         <div
           role="status"
           aria-live="polite"
-          className="mb-5 border border-emerald-500/50 bg-bg-sunken p-3 font-mono text-xs text-emerald-500 flex items-start gap-2"
+          className="mb-5 rounded-2xl border border-success/40 bg-success-soft p-3.5 text-sm text-success flex items-start gap-2"
         >
           <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5" aria-hidden="true" />
           <span>{infoMsg}</span>
@@ -234,11 +212,8 @@ export const AuthForm: React.FC<AuthFormProps> = ({
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         {mode === 'signup' && (
           <div>
-            <label
-              htmlFor="auth-full-name"
-              className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5"
-            >
-              Full Name
+            <label htmlFor="auth-full-name" className="block text-sm font-medium text-ink mb-1.5">
+              Full name
             </label>
             <input
               id="auth-full-name"
@@ -248,18 +223,15 @@ export const AuthForm: React.FC<AuthFormProps> = ({
               enterKeyHint="next"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              placeholder="Your full name"
-              className="w-full min-h-[48px] bg-bg-sunken border border-line-strong/70 text-ink font-mono text-base sm:text-sm p-3 focus:border-ink transition-colors"
+              placeholder="Your name"
+              className="w-full min-h-[48px] rounded-xl bg-bg border border-line-strong text-ink text-base sm:text-sm px-3.5 py-2.5 focus:border-accent transition-colors"
             />
           </div>
         )}
 
         <div>
-          <label
-            htmlFor="auth-email"
-            className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5"
-          >
-            Email Address <span aria-hidden="true">*</span>
+          <label htmlFor="auth-email" className="block text-sm font-medium text-ink mb-1.5">
+            Email address
           </label>
           <input
             id="auth-email"
@@ -274,21 +246,18 @@ export const AuthForm: React.FC<AuthFormProps> = ({
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="name@company.com"
-            className="w-full min-h-[48px] bg-bg-sunken border border-line-strong/70 text-ink font-mono text-base sm:text-sm p-3 focus:border-ink transition-colors"
+            placeholder="you@company.com"
+            className="w-full min-h-[48px] rounded-xl bg-bg border border-line-strong text-ink text-base sm:text-sm px-3.5 py-2.5 focus:border-accent transition-colors"
           />
         </div>
 
         {mode !== 'magic' && (
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label
-                htmlFor="auth-password"
-                className="block font-mono text-[11px] uppercase tracking-wider text-muted"
-              >
-                Password <span aria-hidden="true">*</span>
+              <label htmlFor="auth-password" className="block text-sm font-medium text-ink">
+                Password
               </label>
-              <span className="font-mono text-[10px] text-faint">Min. 8 chars</span>
+              <span className="text-xs text-muted">At least 8 characters</span>
             </div>
             <div className="relative flex items-center">
               <input
@@ -302,15 +271,15 @@ export const AuthForm: React.FC<AuthFormProps> = ({
                 aria-describedby="auth-password-visibility-note"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full min-h-[48px] bg-bg-sunken border border-line-strong/70 text-ink font-mono text-base sm:text-sm p-3 pr-12 focus:border-ink transition-colors"
+                placeholder="Enter password"
+                className="w-full min-h-[48px] rounded-xl bg-bg border border-line-strong text-ink text-base sm:text-sm px-3.5 py-2.5 pr-12 focus:border-accent transition-colors"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-pressed={showPassword}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute right-2 min-w-[36px] min-h-[36px] flex items-center justify-center text-muted hover:text-ink cursor-pointer"
+                className="absolute right-1.5 w-9 h-9 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-bg-sunken cursor-pointer"
               >
                 {showPassword ? (
                   <EyeOff className="w-4 h-4" aria-hidden="true" />
@@ -328,47 +297,38 @@ export const AuthForm: React.FC<AuthFormProps> = ({
         <button
           type="submit"
           disabled={isLoading}
-          className="btn-sheen w-full inline-flex items-center justify-center gap-2 px-5 min-h-[48px] py-3 bg-invert-bg text-invert-fg font-mono uppercase text-[11px] tracking-[0.14em] font-semibold hover:opacity-95 transition-opacity cursor-pointer disabled:opacity-60"
+          className="w-full h-12 rounded-full bg-invert-bg hover:bg-accent-hover text-invert-fg text-sm sm:text-base font-medium transition-colors shadow-sm active:scale-[0.98] cursor-pointer disabled:opacity-60"
         >
-          {mode === 'magic' ? (
-            <Mail className="w-4 h-4" aria-hidden="true" />
-          ) : (
-            <Lock className="w-4 h-4" aria-hidden="true" />
-          )}
-          <span>
-            {isLoading
-              ? 'Authenticating...'
-              : mode === 'signin'
-              ? 'Sign In'
-              : mode === 'signup'
-              ? 'Create Account'
-              : 'Send Magic Link'}
-          </span>
-          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          {isLoading
+            ? 'Please wait...'
+            : mode === 'signin'
+            ? 'Sign in'
+            : mode === 'signup'
+            ? 'Create account'
+            : 'Send magic link'}
         </button>
       </form>
 
       <div className="my-5 flex items-center gap-3">
         <div className="h-px flex-1 bg-line" />
-        <span className="font-mono text-[10px] uppercase tracking-widest text-faint">OR</span>
+        <span className="text-xs text-muted">or</span>
         <div className="h-px flex-1 bg-line" />
       </div>
 
       <button
         type="button"
         onClick={handleGoogleSignIn}
-        className="w-full inline-flex items-center justify-center gap-2 px-5 min-h-[48px] py-3 bg-bg text-ink border border-line hover:border-line-strong font-mono uppercase text-[11px] tracking-[0.14em] font-semibold hover:bg-bg-sunken transition-colors cursor-pointer"
+        className="w-full h-12 rounded-full border border-line hover:border-line-strong bg-bg hover:bg-bg-sunken text-ink text-sm font-medium transition-colors cursor-pointer"
       >
-        <span>Continue with Google OAuth</span>
-        <ArrowUpRight className="w-3.5 h-3.5 text-muted" aria-hidden="true" />
+        Continue with Google
       </button>
 
-      <div className="pt-5 mt-6 border-t border-line flex items-center justify-between font-mono text-[11px] text-muted">
+      <div className="pt-5 mt-6 border-t border-line flex items-center justify-between text-sm text-muted">
         <Link href="/" className="hover:text-ink transition-colors">
-          &larr; Back to HDE Studio
+          &larr; Home
         </Link>
-        <Link href="/#order" className="hover:text-ink transition-colors">
-          Guest Order Form &rarr;
+        <Link href="/#order" className="text-accent hover:underline">
+          Guest request form
         </Link>
       </div>
     </div>

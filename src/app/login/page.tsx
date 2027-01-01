@@ -16,7 +16,7 @@ interface LoginPageProps {
 export default function LoginPage({ searchParams }: LoginPageProps) {
   const initialError =
     searchParams?.error === 'auth_callback_failed'
-      ? 'Could not complete authentication callback. Please try signing in again.'
+      ? 'Could not complete sign-in. Please try again.'
       : null;
 
   const safeNext =
@@ -25,22 +25,22 @@ export default function LoginPage({ searchParams }: LoginPageProps) {
       : '/dashboard';
 
   return (
-    <div className="min-h-screen bg-bg text-ink flex flex-col">
-      <header className="border-b border-line bg-bg/90">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 min-h-[72px] flex items-center justify-between border-x border-line">
+    <div className="min-h-screen bg-bg-raised text-ink flex flex-col">
+      <header className="border-b border-line bg-bg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[64px] flex items-center justify-between">
           <Link href="/" aria-label="HDE Software Studio Home">
-            <HDELogo size={36} />
+            <HDELogo size={32} />
           </Link>
           <Link
             href="/"
-            className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted hover:text-ink transition-colors"
+            className="text-sm font-medium text-muted hover:text-ink transition-colors px-3 py-2 rounded-full hover:bg-bg-sunken"
           >
-            &larr; Studio Home
+            Back to home
           </Link>
         </div>
       </header>
 
-      <main className="flex-1 flex items-center justify-center px-4 py-12 max-w-[1440px] w-full mx-auto border-x border-line">
+      <main className="flex-1 flex items-center justify-center px-4 py-12">
         <AuthForm initialError={initialError} nextPath={safeNext} />
       </main>
     </div>

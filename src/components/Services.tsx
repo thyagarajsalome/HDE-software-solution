@@ -4,15 +4,12 @@ import React, { useRef } from 'react';
 import {
   Layout,
   Database,
-  Layers,
-  Cpu,
   Sparkles,
-  Cable,
   Smartphone,
   Monitor,
-  Terminal,
   Wrench,
-  ArrowUpRight,
+  ArrowRight,
+  ChevronDown,
 } from 'lucide-react';
 import { servicesData } from '../data/portfolioData';
 import { ServiceItem } from '../types';
@@ -23,112 +20,93 @@ interface ServicesProps {
 }
 
 const serviceIcons: Record<string, React.ReactNode> = {
-  frontend: <Layout className="w-5 h-5" />,
-  backend: <Database className="w-5 h-5" />,
-  fullstack: <Layers className="w-5 h-5" />,
-  'custom-software': <Cpu className="w-5 h-5" />,
-  'ai-integration': <Sparkles className="w-5 h-5" />,
-  'api-integration': <Cable className="w-5 h-5" />,
-  'mobile-apps': <Smartphone className="w-5 h-5" />,
-  'desktop-apps': <Monitor className="w-5 h-5" />,
-  'cli-tools': <Terminal className="w-5 h-5" />,
-  'lifecycle-support': <Wrench className="w-5 h-5" />,
+  'web-saas': <Layout className="w-5 h-5" aria-hidden="true" />,
+  'backend-api': <Database className="w-5 h-5" aria-hidden="true" />,
+  'ai-integration': <Sparkles className="w-5 h-5" aria-hidden="true" />,
+  'mobile-apps': <Smartphone className="w-5 h-5" aria-hidden="true" />,
+  'desktop-apps': <Monitor className="w-5 h-5" aria-hidden="true" />,
+  'lifecycle-support': <Wrench className="w-5 h-5" aria-hidden="true" />,
 };
 
 export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
   const sectionRef = useRef<HTMLElement>(null);
 
   useScrollReveal(sectionRef, [
-    { selector: '.services-header-item', stagger: 0.08 },
-    { selector: '.service-card', trigger: '.services-grid', y: 24, stagger: 0.05 },
+    { selector: '.services-header-item', stagger: 0.06 },
+    { selector: '.service-card', trigger: '.services-grid', y: 16, stagger: 0.05 },
   ]);
 
   return (
-    <section ref={sectionRef} id="services" className="py-20 border-b border-line bg-bg relative">
-      <div className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-14 text-left">
-          <div className="services-header-item inline-flex items-center gap-2 border border-line bg-bg-raised px-2.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-muted mb-4">
-            <span>[ 01 // CAPABILITIES &amp; SERVICES ]</span>
-          </div>
-
-          <h2 className="services-header-item font-display uppercase text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.03em] text-ink leading-[1.05] mb-4">
-            Tailored Services For{' '}
-            <span className="font-serif italic font-normal tracking-normal lowercase block sm:inline text-ink">
-              every layer
-            </span>{' '}
-            Of Your Stack.
+    <section
+      ref={sectionRef}
+      id="services"
+      className="bg-bg py-20 px-4 sm:px-6 lg:px-8"
+    >
+      <div className="max-w-6xl mx-auto">
+        <div className="max-w-2xl mx-auto text-center mb-14">
+          <h2 className="services-header-item font-display font-semibold text-3xl sm:text-4xl tracking-[-0.02em] text-ink mb-3">
+            What we build
           </h2>
-
-          <p className="services-header-item font-sans text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
-            Whether you need an entire software application created from scratch or specific engineering for your existing product, we tailor our craft to your exact technical and business requirements.
+          <p className="services-header-item text-base sm:text-lg text-muted">
+            Pick the exact help you need—from a new product built from scratch to fixes and hosting.
           </p>
         </div>
 
-        {/* Services Grid with Hairline Architectural Borders */}
-        <div className="services-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-line">
-          {servicesData.map((service, index) => {
-            const indexNumber = String(index + 1).padStart(2, '0');
-            return (
-              <div
-                key={service.id}
-                className="service-card border-r border-b border-line bg-bg hover:bg-bg-raised p-7 transition-colors duration-150 flex flex-col justify-between group text-left"
-              >
-                <div>
-                  {/* Top Row: Monospace Index, Icon, and Badge */}
-                  <div className="flex items-center justify-between mb-6 pb-4 border-b border-line">
-                    <div className="flex items-center gap-3">
-                      <span className="font-mono text-xs text-faint group-hover:text-ink font-bold">
-                        [{indexNumber}]
-                      </span>
-                      <div className="w-8 h-8 border border-line bg-bg-sunken text-ink flex items-center justify-center">
-                        {serviceIcons[service.id]}
-                      </div>
-                    </div>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-0.5 border border-line text-muted">
-                      {service.badge}
-                    </span>
-                  </div>
-
-                  {/* Title & Description */}
-                  <h3 className="font-display uppercase text-lg sm:text-xl font-bold text-ink mb-3 tracking-tight group-hover:text-accent transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="font-sans text-xs sm:text-sm text-muted leading-relaxed mb-6 font-normal">
-                    {service.description}
-                  </p>
-
-                  {/* Checklist of Capabilities */}
-                  <div className="space-y-2 mb-6 pt-4 border-t border-line">
-                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint mb-2">
-                      Core Competencies
-                    </div>
-                    {service.capabilities.map((cap, i) => (
-                      <div key={i} className="flex items-center gap-2 font-mono text-[11px] text-muted">
-                        <span className="text-accent">&bull;</span>
-                        <span>{cap}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Bottom Action */}
-                <div className="pt-4 border-t border-line flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
-                    End-to-End Delivery
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => onSelectService(service)}
-                    className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink font-semibold group-hover:text-accent transition-colors cursor-pointer"
+        <div className="services-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {servicesData.map((service) => (
+            <article
+              key={service.id}
+              className="service-card rounded-2xl border border-line bg-bg hover:shadow-card-hover p-6 flex flex-col justify-between transition-shadow duration-200"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-5">
+                  <div
+                    className={`w-11 h-11 rounded-xl flex items-center justify-center ${service.iconBg}`}
                   >
-                    <span>Commission Service</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
+                    {serviceIcons[service.id]}
+                  </div>
+                  <span className="text-xs font-medium text-muted bg-bg-sunken px-2.5 py-1 rounded-full">
+                    {service.badge}
+                  </span>
                 </div>
+
+                <h3 className="font-display font-semibold text-lg text-ink mb-2">
+                  {service.title}
+                </h3>
+                <p className="text-sm text-muted leading-relaxed mb-4">
+                  {service.description}
+                </p>
+
+                <details className="group mb-5">
+                  <summary className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink cursor-pointer select-none py-1 rounded-md">
+                    <span>What&apos;s included</span>
+                    <ChevronDown
+                      className="w-4 h-4 transition-transform duration-200 group-open:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <ul className="mt-2 space-y-1.5 text-sm text-muted pl-1 border-l-2 border-line ml-1">
+                    {service.capabilities.map((cap) => (
+                      <li key={cap} className="pl-3">
+                        {cap}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
               </div>
-            );
-          })}
+
+              <div className="pt-4 border-t border-line/80">
+                <button
+                  type="button"
+                  onClick={() => onSelectService(service)}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover transition-colors active:scale-[0.98] cursor-pointer"
+                >
+                  <span>Request this service</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

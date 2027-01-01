@@ -3,35 +3,34 @@ import './globals.css';
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f2f1ee' },
-    { media: '(prefers-color-scheme: dark)', color: '#0b0b0c' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#131314' },
   ],
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
 };
 
 export const metadata: Metadata = {
-  title: 'HDE — Capable Software Engineering Studio',
+  title: 'HDE Software Studio — Simple, Custom Software Engineering',
   description:
-    'HDE is a specialized engineering studio creating customized software applications. From scratch to production deployment, desktop CAD engines, AI integrations, mobile apps, and 24/7 cloud hosting.',
+    'We design, build, and host custom web apps, mobile apps, AI tools, and desktop software—from idea to launch and ongoing support.',
   keywords: [
     'HDE',
-    'HDE Software',
-    'Custom Software Studio',
-    'Full Stack Web Apps',
-    'Desktop CAD Software',
-    'Generative AI Integration',
-    'API Gateways',
+    'HDE Software Studio',
+    'Custom Software',
+    'Web Apps',
     'Mobile Apps',
-    'CLI Tools',
-    'Cloud Hosting Solutions',
+    'AI Integration',
+    'Desktop CAD Software',
+    'Cloud Hosting',
   ],
   authors: [{ name: 'HDE Software Studio' }],
   metadataBase: new URL('https://hde-software-solution.vercel.app'),
   openGraph: {
-    title: 'HDE — Capable Software Engineering Studio',
+    title: 'HDE Software Studio — Simple, Custom Software Engineering',
     description:
-      'We build customized software applications from scratch to production hosting and maintenance.',
+      'Custom web apps, mobile apps, AI tools, and desktop software built from idea to launch.',
     url: 'https://hde-software-solution.vercel.app',
     siteName: 'HDE Software Studio',
     images: [
@@ -47,9 +46,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'HDE — Capable Software Engineering Studio',
+    title: 'HDE Software Studio — Simple, Custom Software Engineering',
     description:
-      'We build customized software applications from scratch to production hosting and maintenance.',
+      'Custom web apps, mobile apps, AI tools, and desktop software built from idea to launch.',
     images: ['/images/hde-logo-full.png'],
   },
   icons: {
@@ -64,7 +63,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="color-scheme" content="light dark" />
         <script
@@ -93,10 +92,10 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap"
         />
       </head>
-      <body className="bg-bg text-ink antialiased selection:bg-invert-bg selection:text-invert-fg min-h-screen relative overflow-x-hidden">
+      <body className="bg-bg text-ink antialiased selection:bg-accent-soft selection:text-accent-ink min-h-screen">
         {children}
       </body>
     </html>

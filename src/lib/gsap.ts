@@ -14,14 +14,13 @@ interface RevealGroup {
   trigger?: string;
   start?: string;
   y?: number;
-  x?: number;
   duration?: number;
   stagger?: number;
 }
 
 /**
- * Registers one-time scroll-triggered entrance animations scoped to `scopeRef`,
- * respecting `prefers-reduced-motion` and clearing inline styles afterward.
+ * Gentle, one-time scroll-triggered reveal scoped to `scopeRef`.
+ * Respects `prefers-reduced-motion` and clears inline styles after completing.
  */
 export function useScrollReveal(
   scopeRef: RefObject<HTMLElement | null>,
@@ -37,16 +36,15 @@ export function useScrollReveal(
           if (!triggerEl) return;
 
           gsap.from(group.selector, {
-            y: group.y ?? 22,
-            x: group.x ?? 0,
+            y: group.y ?? 14,
             autoAlpha: 0,
-            duration: group.duration ?? 0.6,
-            stagger: group.stagger ?? 0.08,
-            ease: 'power3.out',
+            duration: group.duration ?? 0.45,
+            stagger: group.stagger ?? 0.05,
+            ease: 'power2.out',
             clearProps: 'transform,opacity,visibility',
             scrollTrigger: {
               trigger: triggerEl,
-              start: group.start ?? 'top 84%',
+              start: group.start ?? 'top 88%',
               once: true,
             },
           });

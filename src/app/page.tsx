@@ -15,16 +15,13 @@ import { Footer } from '@/components/Footer';
 import { Project, ServiceItem } from '@/types';
 
 const SERVICE_TO_ORDER_MAP: Record<string, { appType?: string; scopes?: string[] }> = {
-  frontend: { appType: 'Frontend Web App' },
-  backend: { appType: 'Backend & APIs' },
-  fullstack: { appType: 'Full Stack SaaS' },
-  'custom-software': { appType: 'Custom Software' },
+  'web-saas': { appType: 'Full Stack SaaS' },
+  'backend-api': { appType: 'Backend & APIs', scopes: ['API & 3rd Party Integrations'] },
   'ai-integration': { appType: 'AI Integration' },
-  'api-integration': { appType: 'API Gateway', scopes: ['API & 3rd Party Integrations'] },
   'mobile-apps': { appType: 'Mobile App' },
   'desktop-apps': { appType: 'Desktop & CAD' },
-  'cli-tools': { appType: 'CLI & DevOps' },
   'lifecycle-support': {
+    appType: 'CLI & DevOps',
     scopes: [
       'Bug Fixing & Performance Optimization',
       'Cloud Hosting & Maintenance (24/7)',
@@ -46,7 +43,7 @@ function applyColorScheme(stored: 'light' | 'dark' | null, systemPrefersDark: bo
 }
 
 export default function Home() {
-  const [isDark, setIsDark] = useState<boolean>(true);
+  const [isDark, setIsDark] = useState<boolean>(false);
   const [galleryProject, setGalleryProject] = useState<Project | null>(null);
   const [orderDescription, setOrderDescription] = useState<string>('');
   const [orderAppType, setOrderAppType] = useState<string>('');
@@ -90,7 +87,7 @@ export default function Home() {
     const targetScheme: 'light' | 'dark' = nextDark ? 'dark' : 'light';
     const matchesSystem = nextDark === systemPrefersDark;
 
-    let stored: 'light' | 'dark' | null = matchesSystem ? null : targetScheme;
+    const stored: 'light' | 'dark' | null = matchesSystem ? null : targetScheme;
     try {
       localStorage.removeItem('hde-theme');
       if (stored) {
@@ -114,7 +111,7 @@ export default function Home() {
 
   const handleOrderApp = (appName: string) => {
     setOrderDescription(
-      `I am interested in ordering a customized application inspired by "${appName}". Here are my technical requirements:\n`
+      `I'd like to build something similar to "${appName}". Here's what I need:\n`
     );
     setOrderRequestKey((k) => k + 1);
     scrollToOrder();
@@ -125,47 +122,36 @@ export default function Home() {
     if (mapped?.appType) {
       setOrderAppType(mapped.appType);
     }
-    if (mapped?.scopes) {
-      setOrderScopes(mapped.scopes);
-    } else {
-      setOrderScopes([]);
-    }
+    setOrderScopes(mapped?.scopes ?? []);
     setOrderDescription(
-      `I need tailored engineering services for "${service.title}". Here is an overview of what we are aiming to achieve:\n`
+      `I'm interested in "${service.title}". Here's a quick summary of my project:\n`
     );
     setOrderRequestKey((k) => k + 1);
     scrollToOrder();
   };
 
   return (
-    <div className="min-h-screen bg-bg text-ink selection:bg-invert-bg selection:text-invert-fg font-sans transition-colors duration-150 relative">
-      {/* Precision hairline outer boundary grid */}
-      <div className="max-w-[1440px] mx-auto border-x border-line relative min-h-screen">
-        {/* Top Navbar */}
-        <Navbar isDark={isDark} toggleTheme={toggleTheme} />
+    <div className="min-h-screen bg-bg text-ink font-sans transition-colors duration-150">
+      <Navbar isDark={isDark} toggleTheme={toggleTheme} />
 
-        {/* Main Content Sections */}
-        <main id="main-content" tabIndex={-1}>
-          <Hero />
-          <LiveProduction />
-          <Services onSelectService={handleSelectService} />
-          <Projects onOpenGallery={setGalleryProject} onOrderApp={handleOrderApp} />
-          <Process />
-          <Philosophy />
-          <TeamAbout />
-          <OrderConfigurator
-            initialDescription={orderDescription}
-            initialAppType={orderAppType}
-            initialScopes={orderScopes}
-            requestKey={orderRequestKey}
-          />
-        </main>
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+        <LiveProduction />
+        <Services onSelectService={handleSelectService} />
+        <Projects onOpenGallery={setGalleryProject} onOrderApp={handleOrderApp} />
+        <Process />
+        <Philosophy />
+        <TeamAbout />
+        <OrderConfigurator
+          initialDescription={orderDescription}
+          initialAppType={orderAppType}
+          initialScopes={orderScopes}
+          requestKey={orderRequestKey}
+        />
+      </main>
 
-        {/* Studio Footer */}
-        <Footer />
-      </div>
+      <Footer />
 
-      {/* Interactive Screenshot Gallery Modal */}
       <GalleryModal
         project={galleryProject}
         onClose={() => setGalleryProject(null)}

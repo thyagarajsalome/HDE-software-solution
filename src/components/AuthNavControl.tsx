@@ -39,22 +39,22 @@ export const AuthNavControl: React.FC<{ mobile?: boolean; onNavigate?: () => voi
   if (mobile) {
     if (signedInEmail) {
       return (
-        <div className="space-y-2 pt-2">
+        <div className="space-y-2">
           <Link
             href="/dashboard"
             onClick={onNavigate}
-            className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-line bg-bg-raised text-ink font-mono uppercase text-xs tracking-[0.14em] font-semibold"
+            className="w-full flex items-center justify-center gap-2 rounded-full px-5 py-3 border border-line bg-bg text-ink text-sm font-medium"
           >
-            <User className="w-4 h-4" aria-hidden="true" />
-            <span>Client Portal</span>
+            <User className="w-4 h-4 text-accent" aria-hidden="true" />
+            <span>Client portal</span>
           </Link>
           <form action="/auth/signout" method="post">
             <button
               type="submit"
-              className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-line text-muted hover:text-ink font-mono uppercase text-xs tracking-[0.14em] cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 rounded-full px-5 py-3 border border-line text-muted hover:text-ink text-sm font-medium cursor-pointer"
             >
               <LogOut className="w-4 h-4" aria-hidden="true" />
-              <span>Log Out</span>
+              <span>Log out</span>
             </button>
           </form>
         </div>
@@ -65,22 +65,22 @@ export const AuthNavControl: React.FC<{ mobile?: boolean; onNavigate?: () => voi
       <Link
         href="/login"
         onClick={onNavigate}
-        className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-line bg-bg-raised text-ink font-mono uppercase text-xs tracking-[0.14em] font-semibold"
+        className="w-full flex items-center justify-center gap-2 rounded-full px-5 py-3 border border-line bg-bg text-ink text-sm font-medium"
       >
-        <User className="w-4 h-4" aria-hidden="true" />
-        <span>Client Login</span>
+        <User className="w-4 h-4 text-muted" aria-hidden="true" />
+        <span>Sign in</span>
       </Link>
     );
   }
 
   if (signedInEmail) {
     return (
-      <div className="hidden sm:flex items-center gap-2">
+      <div className="hidden sm:flex items-center gap-1.5">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-1.5 px-3 min-h-[40px] border border-line hover:border-line-strong bg-bg-raised text-ink font-mono uppercase text-[11px] tracking-[0.12em] font-semibold transition-colors"
+          className="inline-flex items-center gap-1.5 px-4 h-10 rounded-full border border-line hover:bg-bg-sunken text-ink text-sm font-medium transition-colors"
         >
-          <User className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
+          <User className="w-4 h-4 text-accent" aria-hidden="true" />
           <span>Portal</span>
         </Link>
         <form action="/auth/signout" method="post">
@@ -88,9 +88,9 @@ export const AuthNavControl: React.FC<{ mobile?: boolean; onNavigate?: () => voi
             type="submit"
             aria-label="Log out"
             title="Log out"
-            className="min-w-[40px] min-h-[40px] border border-line hover:border-line-strong bg-bg-raised text-muted hover:text-ink flex items-center justify-center transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-full hover:bg-bg-sunken text-muted hover:text-ink flex items-center justify-center transition-colors cursor-pointer"
           >
-            <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+            <LogOut className="w-4 h-4" aria-hidden="true" />
           </button>
         </form>
       </div>
@@ -100,10 +100,9 @@ export const AuthNavControl: React.FC<{ mobile?: boolean; onNavigate?: () => voi
   return (
     <Link
       href="/login"
-      className="hidden sm:inline-flex items-center gap-1.5 px-3 min-h-[40px] border border-line hover:border-line-strong bg-bg-raised text-ink font-mono uppercase text-[11px] tracking-[0.12em] font-semibold transition-colors"
+      className="hidden sm:inline-flex items-center px-4 h-10 rounded-full border border-line hover:bg-bg-sunken text-accent text-sm font-medium transition-colors"
     >
-      <User className="w-3.5 h-3.5 text-muted" aria-hidden="true" />
-      <span>Login</span>
+      Sign in
     </Link>
   );
 };

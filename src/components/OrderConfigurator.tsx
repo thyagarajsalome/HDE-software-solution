@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Mail, MessageCircle, Copy, Check, ArrowUpRight, AlertCircle } from 'lucide-react';
+import { Mail, MessageCircle, Copy, Check, AlertCircle, ChevronDown } from 'lucide-react';
 import { gsap, useGSAP } from '@/lib/gsap';
 
 interface OrderConfiguratorProps {
@@ -12,15 +12,15 @@ interface OrderConfiguratorProps {
 }
 
 const availableAppTypes = [
-  { id: 'web', name: 'Frontend Web App', desc: 'React, Next.js, UI' },
-  { id: 'backend', name: 'Backend & APIs', desc: 'FastAPI, Node, DBs' },
-  { id: 'saas', name: 'Full Stack SaaS', desc: 'Complete Portals' },
-  { id: 'ai', name: 'AI Integration', desc: 'Vision, Gemini, Agents' },
-  { id: 'mobile', name: 'Mobile App', desc: 'Android & iOS' },
-  { id: 'desktop', name: 'Desktop & CAD', desc: 'Canvas, Vector, Native' },
-  { id: 'cli', name: 'CLI & DevOps', desc: 'Terminal & Scripts' },
-  { id: 'custom', name: 'Custom Software', desc: 'Bespoke Workflows' },
-  { id: 'api', name: 'API Gateway', desc: 'Payments & Webhooks' },
+  { id: 'web', name: 'Frontend Web App' },
+  { id: 'backend', name: 'Backend & APIs' },
+  { id: 'saas', name: 'Full Stack SaaS' },
+  { id: 'ai', name: 'AI Integration' },
+  { id: 'mobile', name: 'Mobile App' },
+  { id: 'desktop', name: 'Desktop & CAD' },
+  { id: 'cli', name: 'CLI & DevOps' },
+  { id: 'custom', name: 'Custom Software' },
+  { id: 'api', name: 'API Gateway' },
 ];
 
 const lifecycleScopeOptions = [
@@ -38,7 +38,7 @@ export const OrderConfigurator: React.FC<OrderConfiguratorProps> = ({
   initialScopes = [],
   requestKey = 0,
 }) => {
-  const [selectedApps, setSelectedApps] = useState<string[]>(['Frontend Web App']);
+  const [selectedApps, setSelectedApps] = useState<string[]>(['Full Stack SaaS']);
   const [scopes, setScopes] = useState<string[]>([
     'From Scratch to Production',
     'Cloud Hosting & Maintenance (24/7)',
@@ -54,10 +54,8 @@ export const OrderConfigurator: React.FC<OrderConfiguratorProps> = ({
   const [copied, setCopied] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
-  const blueprintRef = useRef<HTMLDivElement>(null);
-  const toastRef = useRef<HTMLDivElement>(null);
   const emailInputRef = useRef<HTMLInputElement>(null);
-  const prevSpecKeyRef = useRef<string>('');
+  const toastRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (initialDescription) {
@@ -77,83 +75,6 @@ export const OrderConfigurator: React.FC<OrderConfiguratorProps> = ({
     }
   }, [initialScopes, requestKey]);
 
-  // Scroll-triggered entrance for header, step cards, and blueprint readout
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('.order-header-item', {
-          y: 22,
-          autoAlpha: 0,
-          duration: 0.65,
-          stagger: 0.08,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity,visibility',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 82%',
-            once: true,
-          },
-        });
-
-        gsap.from('.order-step-card', {
-          y: 26,
-          autoAlpha: 0,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity,visibility',
-          scrollTrigger: {
-            trigger: '.order-grid',
-            start: 'top 84%',
-            once: true,
-          },
-        });
-
-        gsap.from('.order-blueprint-panel', {
-          x: 24,
-          autoAlpha: 0,
-          duration: 0.7,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity,visibility',
-          scrollTrigger: {
-            trigger: '.order-grid',
-            start: 'top 84%',
-            once: true,
-          },
-        });
-      });
-    },
-    { scope: sectionRef }
-  );
-
-  // Subtle "blueprint recompile" pulse when user toggles apps, scopes, or timeline
-  useGSAP(
-    () => {
-      const specKey = `${selectedApps.join('|')}::${scopes.join('|')}::${timeline}`;
-      if (!prevSpecKeyRef.current) {
-        prevSpecKeyRef.current = specKey;
-        return;
-      }
-      if (prevSpecKeyRef.current === specKey) {
-        return;
-      }
-      prevSpecKeyRef.current = specKey;
-      if (!blueprintRef.current) return;
-
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.fromTo(
-          blueprintRef.current,
-          { opacity: 0.65 },
-          { opacity: 1, duration: 0.28, ease: 'power2.out', clearProps: 'opacity' }
-        );
-      });
-    },
-    { dependencies: [selectedApps, scopes, timeline] }
-  );
-
-  // Crisp slide-in animation for toast notification
   useGSAP(
     () => {
       if (toastMessage && toastRef.current) {
@@ -161,8 +82,14 @@ export const OrderConfigurator: React.FC<OrderConfiguratorProps> = ({
         mm.add('(prefers-reduced-motion: no-preference)', () => {
           gsap.fromTo(
             toastRef.current,
-            { y: 20, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.35, ease: 'power3.out', clearProps: 'transform,opacity,visibility' }
+            { y: 16, autoAlpha: 0 },
+            {
+              y: 0,
+              autoAlpha: 1,
+              duration: 0.25,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity,visibility',
+            }
           );
         });
       }
@@ -195,23 +122,21 @@ export const OrderConfigurator: React.FC<OrderConfiguratorProps> = ({
     const appsText = selectedApps.join(', ') || 'Custom Application';
     const scopesText = scopes.map((s) => `- ${s}`).join('\n') || '- None specified';
 
-    return `HDE CUSTOM SOFTWARE APPLICATION ORDER SPECIFICATION
---------------------------------------------------
-Client / Organization: ${clientName || 'Not specified'}
+    return `HDE Project Inquiry
+-------------------
+Name: ${clientName || 'Not specified'}
 Email: ${clientEmail || 'Not specified'}
 Phone / WhatsApp: ${clientPhone || 'Not specified'}
-Desired Timeline: ${timeline}
+Timeline: ${timeline}
 
-Selected Application Types:
+What to build:
 - ${appsText}
 
-Lifecycle Scope Required:
+Support needed:
 ${scopesText}
 
-Project Description & Requirements:
-${description || 'Tailored custom software solution'}
---------------------------------------------------
-Submitted via HDE Software Solutions Platform`;
+Project summary:
+${description || 'Custom software project'}`;
   };
 
   const handleCopy = () => {
@@ -220,11 +145,11 @@ Submitted via HDE Software Solutions Platform`;
       .writeText(text)
       .then(() => {
         setCopied(true);
-        showToast('Specification successfully copied to clipboard!');
+        showToast('Project summary copied to clipboard.');
         setTimeout(() => setCopied(false), 2000);
       })
       .catch(() => {
-        showToast('Please select and copy the text manually.');
+        showToast('Please select and copy the summary manually.');
       });
   };
 
@@ -279,7 +204,7 @@ Submitted via HDE Software Solutions Platform`;
     }
 
     const subject = encodeURIComponent(
-      `Custom App Order: ${selectedApps.join(', ')} - ${clientName || 'Inquiry'}`
+      `Project Inquiry: ${selectedApps.join(', ')} - ${clientName || 'New inquiry'}`
     );
     const body = encodeURIComponent(specText);
     window.location.href = `mailto:thyagaraja1983@gmail.com?subject=${subject}&body=${body}`;
@@ -287,8 +212,8 @@ Submitted via HDE Software Solutions Platform`;
     setIsSubmitting(false);
     showToast(
       savedToDatabase
-        ? 'Inquiry saved to database & opening email client...'
-        : 'Order drafted! Opening email client...'
+        ? 'Saved to database & opening your email app...'
+        : 'Opening your email app with the summary...'
     );
   };
 
@@ -299,354 +224,314 @@ Submitted via HDE Software Solutions Platform`;
   };
 
   return (
-    <section ref={sectionRef} id="order" className="py-20 border-b border-line bg-bg relative">
-      <div className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto text-left">
-        {/* Single polite status live region for non-intrusive toast announcements */}
+    <section
+      ref={sectionRef}
+      id="order"
+      className="bg-bg-raised border-t border-line py-20 px-4 sm:px-6 lg:px-8"
+    >
+      <div className="max-w-4xl mx-auto">
         <div role="status" aria-live="polite" aria-atomic="true">
           {toastMessage && (
             <div
               ref={toastRef}
-              className="fixed bottom-6 right-6 z-50 bg-invert-bg text-invert-fg border border-line px-5 py-3 font-mono text-xs uppercase tracking-wider shadow-2xl flex items-center gap-2"
+              className="fixed bottom-6 right-6 z-50 rounded-full bg-ink text-bg px-5 py-3 text-sm font-medium shadow-card-hover flex items-center gap-2"
             >
-              <Check className="w-4 h-4 text-accent" aria-hidden="true" />
+              <Check className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
               <span>{toastMessage}</span>
             </div>
           )}
         </div>
 
-        {/* Section Header */}
-        <div className="max-w-3xl mb-12">
-          <div className="order-header-item inline-flex items-center gap-2 border border-line bg-bg-raised px-2.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-muted mb-4">
-            <span>[ 06 // ORDER CONFIGURATOR ]</span>
-          </div>
-
+        <div className="max-w-2xl mx-auto text-center mb-12">
           <h2
             id="order-heading"
-            className="order-header-item font-display uppercase text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.03em] text-ink leading-[1.05] mb-4"
+            className="font-display font-semibold text-3xl sm:text-4xl tracking-[-0.02em] text-ink mb-3"
           >
-            Configure Your Custom{' '}
-            <span className="font-serif italic font-normal tracking-normal lowercase block sm:inline text-ink">
-              software application
-            </span>{' '}
-            Specification.
+            Start a project
           </h2>
-
-          <p className="order-header-item font-sans text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
-            Select the components, services, and lifecycle scope you need. Our system compiles a technical blueprint in real-time. You can submit it directly to our engineering desk via email or WhatsApp.
+          <p className="text-base sm:text-lg text-muted">
+            Tell us what you want to build. We&apos;ll save your request and reply with an honest Yes or No.
           </p>
         </div>
 
-        {/* Interactive 2-Column Architectural Form Layout */}
         <form
           onSubmit={handleSubmitEmail}
           aria-labelledby="order-heading"
           noValidate
-          className="order-grid grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+          className="rounded-3xl bg-bg border border-line shadow-card p-6 sm:p-10 space-y-8"
         >
-          {/* Left Column: Form Controls (7 cols) */}
-          <div className="lg:col-span-7 space-y-8">
-            {/* Step 1: Application Types Multi-Select */}
-            <fieldset className="order-step-card border border-line bg-bg-raised p-6 sm:p-7">
-              <div className="flex items-center justify-between pb-3 mb-4 border-b border-line">
-                <legend className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-ink">
-                  [ STEP 01 ] // Select Application Types
-                </legend>
-                <span className="font-mono text-[10px] text-muted">
-                  Multi-Select Allowed
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                {availableAppTypes.map((app) => {
-                  const isSelected = selectedApps.includes(app.name);
-                  return (
-                    <button
-                      key={app.id}
-                      type="button"
-                      aria-pressed={isSelected}
-                      onClick={() => toggleAppType(app.name)}
-                      className={`p-3 min-h-[48px] text-left border transition-colors duration-150 cursor-pointer ${
-                        isSelected
-                          ? 'bg-invert-bg text-invert-fg border-invert-bg'
-                          : 'bg-bg text-ink border-line hover:border-line-strong'
-                      }`}
-                    >
-                      <div className="font-display uppercase text-xs font-bold leading-tight">
-                        {app.name}
-                      </div>
-                      <div
-                        className={`font-mono text-[10px] mt-1 ${
-                          isSelected ? 'text-invert-fg/80' : 'text-faint'
-                        }`}
-                      >
-                        {app.desc}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </fieldset>
-
-            {/* Step 2: Lifecycle Scope (Native accessible checkboxes) */}
-            <fieldset className="order-step-card border border-line bg-bg-raised p-6 sm:p-7">
-              <div className="flex items-center justify-between pb-3 mb-4 border-b border-line">
-                <legend className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-ink">
-                  [ STEP 02 ] // Lifecycle Scope
-                </legend>
-                <span className="font-mono text-[10px] text-muted">
-                  End-to-End
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {lifecycleScopeOptions.map((scope, idx) => {
-                  const scopeId = `order-scope-${idx}`;
-                  const isChecked = scopes.includes(scope);
-                  return (
-                    <label
-                      key={scope}
-                      htmlFor={scopeId}
-                      className={`p-3 min-h-[48px] border flex items-center gap-3 cursor-pointer select-none transition-colors duration-150 ${
-                        isChecked
-                          ? 'bg-bg border-ink text-ink font-semibold'
-                          : 'bg-bg border-line text-muted hover:border-line-strong'
-                      }`}
-                    >
-                      <input
-                        id={scopeId}
-                        type="checkbox"
-                        name="scopes"
-                        value={scope}
-                        checked={isChecked}
-                        onChange={() => toggleScope(scope)}
-                        className="w-4 h-4 accent-[var(--accent)] cursor-pointer flex-shrink-0"
-                      />
-                      <span className="font-mono text-xs uppercase tracking-wide">
-                        {scope}
-                      </span>
-                    </label>
-                  );
-                })}
-              </div>
-            </fieldset>
-
-            {/* Step 3: Contact & Description */}
-            <fieldset className="order-step-card border border-line bg-bg-raised p-6 sm:p-7 space-y-4">
-              <div className="flex items-center justify-between pb-3 mb-2 border-b border-line">
-                <legend className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-ink">
-                  [ STEP 03 ] // Client Details &amp; Brief
-                </legend>
-                <span className="font-mono text-[10px] text-muted">
-                  Confidential
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label
-                    htmlFor="order-client-name"
-                    className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5"
-                  >
-                    Your Name / Organization
-                  </label>
-                  <input
-                    id="order-client-name"
-                    name="clientName"
-                    type="text"
-                    autoComplete="name"
-                    enterKeyHint="next"
-                    value={clientName}
-                    onChange={(e) => setClientName(e.target.value)}
-                    placeholder="e.g. John Doe / TechCorp"
-                    className="w-full min-h-[48px] bg-bg-sunken border border-line-strong/70 text-ink font-mono text-base sm:text-sm p-3 focus:border-ink transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="order-client-email"
-                    className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5"
-                  >
-                    Your Email Address <span aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    ref={emailInputRef}
-                    id="order-client-email"
-                    name="clientEmail"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    autoCorrect="off"
-                    autoCapitalize="none"
-                    spellCheck={false}
-                    enterKeyHint="next"
-                    required
-                    value={clientEmail}
-                    onChange={(e) => {
-                      setClientEmail(e.target.value);
-                      if (emailError && !validateEmailValue(e.target.value)) {
-                        setEmailError(null);
-                      }
-                    }}
-                    onBlur={(e) => {
-                      if (e.target.value.trim().length > 0) {
-                        setEmailError(validateEmailValue(e.target.value));
-                      }
-                    }}
-                    placeholder="name@company.com"
-                    aria-invalid={Boolean(emailError)}
-                    aria-describedby={emailError ? 'client-email-error' : undefined}
-                    className={`w-full min-h-[48px] bg-bg-sunken border text-ink font-mono text-base sm:text-sm p-3 transition-colors ${
-                      emailError
-                        ? 'border-rose-500 focus:border-rose-500'
-                        : 'border-line-strong/70 focus:border-ink'
+          {/* Step 1: What to build */}
+          <fieldset>
+            <legend className="font-display font-semibold text-base text-ink mb-3">
+              1. What do you want to build?
+            </legend>
+            <div className="flex flex-wrap gap-2">
+              {availableAppTypes.map((app) => {
+                const isSelected = selectedApps.includes(app.name);
+                return (
+                  <button
+                    key={app.id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => toggleAppType(app.name)}
+                    className={`px-4 min-h-[40px] rounded-full text-sm font-medium border transition-colors active:scale-[0.97] cursor-pointer ${
+                      isSelected
+                        ? 'bg-accent-soft text-accent-ink border-accent/50'
+                        : 'bg-bg text-muted border-line hover:border-line-strong hover:text-ink'
                     }`}
-                  />
-                  {emailError && (
-                    <p
-                      id="client-email-error"
-                      className="font-mono text-[11px] text-rose-500 mt-1.5 flex items-center gap-1.5"
-                    >
-                      <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
-                      <span>{emailError}</span>
-                    </p>
-                  )}
-                </div>
-              </div>
+                  >
+                    {app.name}
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
+          {/* Step 2: Scope checkboxes */}
+          <fieldset className="pt-6 border-t border-line/80">
+            <legend className="font-display font-semibold text-base text-ink mb-3">
+              2. What help do you need?
+            </legend>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {lifecycleScopeOptions.map((scope, idx) => {
+                const scopeId = `order-scope-${idx}`;
+                const isChecked = scopes.includes(scope);
+                return (
                   <label
-                    htmlFor="order-client-phone"
-                    className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5"
+                    key={scope}
+                    htmlFor={scopeId}
+                    className={`rounded-xl border px-3.5 py-3 min-h-[48px] flex items-center gap-3 cursor-pointer select-none transition-colors ${
+                      isChecked
+                        ? 'bg-accent-soft/60 border-accent/40 text-ink font-medium'
+                        : 'bg-bg border-line text-muted hover:border-line-strong'
+                    }`}
                   >
-                    Phone / WhatsApp (Optional)
+                    <input
+                      id={scopeId}
+                      type="checkbox"
+                      name="scopes"
+                      value={scope}
+                      checked={isChecked}
+                      onChange={() => toggleScope(scope)}
+                      className="w-4 h-4 accent-[var(--accent)] cursor-pointer flex-shrink-0"
+                    />
+                    <span className="text-sm">{scope}</span>
                   </label>
-                  <input
-                    id="order-client-phone"
-                    name="clientPhone"
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="tel"
-                    enterKeyHint="next"
-                    value={clientPhone}
-                    onChange={(e) => setClientPhone(e.target.value)}
-                    placeholder="+91..."
-                    className="w-full min-h-[48px] bg-bg-sunken border border-line-strong/70 text-ink font-mono text-base sm:text-sm p-3 focus:border-ink transition-colors"
-                  />
-                </div>
+                );
+              })}
+            </div>
+          </fieldset>
 
-                <div>
-                  <label
-                    htmlFor="order-timeline"
-                    className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5"
-                  >
-                    Estimated Timeline
-                  </label>
-                  <select
-                    id="order-timeline"
-                    name="timeline"
-                    value={timeline}
-                    onChange={(e) => setTimeline(e.target.value)}
-                    className="w-full min-h-[48px] bg-bg-sunken border border-line-strong/70 text-ink font-mono text-base sm:text-sm p-3 focus:border-ink transition-colors cursor-pointer"
-                  >
-                    <option value="Urgent (1-2 Weeks)">Urgent (1-2 Weeks)</option>
-                    <option value="Standard (3-6 Weeks)">Standard (3-6 Weeks)</option>
-                    <option value="Comprehensive (2-3 Months)">Comprehensive (2-3 Months)</option>
-                    <option value="Ongoing Retainer / Hosting">Ongoing Retainer / Hosting</option>
-                  </select>
-                </div>
+          {/* Step 3: Contact details */}
+          <fieldset className="pt-6 border-t border-line/80 space-y-4">
+            <legend className="font-display font-semibold text-base text-ink mb-1">
+              3. Your details
+            </legend>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  htmlFor="order-client-name"
+                  className="block text-sm font-medium text-ink mb-1.5"
+                >
+                  Name or company
+                </label>
+                <input
+                  id="order-client-name"
+                  name="clientName"
+                  type="text"
+                  autoComplete="name"
+                  enterKeyHint="next"
+                  value={clientName}
+                  onChange={(e) => setClientName(e.target.value)}
+                  placeholder="Your name"
+                  className="w-full min-h-[48px] rounded-xl bg-bg border border-line-strong text-ink text-base sm:text-sm px-3.5 py-2.5 focus:border-accent transition-colors"
+                />
               </div>
 
               <div>
                 <label
-                  htmlFor="order-description"
-                  className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5"
+                  htmlFor="order-client-email"
+                  className="block text-sm font-medium text-ink mb-1.5"
                 >
-                  Project Requirements &amp; Features
+                  Email address <span className="text-danger" aria-hidden="true">*</span>
                 </label>
-                <textarea
-                  id="order-description"
-                  name="description"
-                  rows={4}
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Describe your desired software application, key user stories, required integrations, and current bottlenecks..."
-                  className="w-full bg-bg-sunken border border-line-strong/70 text-ink font-mono text-base sm:text-sm p-3 focus:border-ink transition-colors"
+                <input
+                  ref={emailInputRef}
+                  id="order-client-email"
+                  name="clientEmail"
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  enterKeyHint="next"
+                  required
+                  value={clientEmail}
+                  onChange={(e) => {
+                    setClientEmail(e.target.value);
+                    if (emailError && !validateEmailValue(e.target.value)) {
+                      setEmailError(null);
+                    }
+                  }}
+                  onBlur={(e) => {
+                    if (e.target.value.trim().length > 0) {
+                      setEmailError(validateEmailValue(e.target.value));
+                    }
+                  }}
+                  placeholder="you@company.com"
+                  aria-invalid={Boolean(emailError)}
+                  aria-describedby={emailError ? 'client-email-error' : undefined}
+                  className={`w-full min-h-[48px] rounded-xl bg-bg border text-ink text-base sm:text-sm px-3.5 py-2.5 transition-colors ${
+                    emailError
+                      ? 'border-danger focus:border-danger'
+                      : 'border-line-strong focus:border-accent'
+                  }`}
+                />
+                {emailError && (
+                  <p
+                    id="client-email-error"
+                    className="text-sm text-danger mt-1.5 flex items-center gap-1.5"
+                  >
+                    <AlertCircle className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                    <span>{emailError}</span>
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  htmlFor="order-client-phone"
+                  className="block text-sm font-medium text-ink mb-1.5"
+                >
+                  Phone or WhatsApp <span className="text-muted font-normal">(optional)</span>
+                </label>
+                <input
+                  id="order-client-phone"
+                  name="clientPhone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  enterKeyHint="next"
+                  value={clientPhone}
+                  onChange={(e) => setClientPhone(e.target.value)}
+                  placeholder="+91..."
+                  className="w-full min-h-[48px] rounded-xl bg-bg border border-line-strong text-ink text-base sm:text-sm px-3.5 py-2.5 focus:border-accent transition-colors"
                 />
               </div>
-            </fieldset>
-          </div>
 
-          {/* Right Column: Sticky Real-Time Technical Blueprint Readout (5 cols) */}
-          <div className="order-blueprint-panel lg:col-span-5 lg:sticky lg:top-24 flex flex-col justify-between">
-            <div className="border border-line bg-bg-raised p-6 sm:p-7 flex flex-col h-full">
-              <div className="flex items-center justify-between pb-3 mb-4 border-b border-line">
-                <div className="flex items-center gap-2">
-                  <span aria-hidden="true" className="w-2 h-2 rounded-full bg-accent motion-safe:animate-pulse" />
-                  <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-ink">
-                    [ BLUEPRINT SPECIFICATION ]
-                  </span>
-                </div>
+              <div>
+                <label
+                  htmlFor="order-timeline"
+                  className="block text-sm font-medium text-ink mb-1.5"
+                >
+                  Target timeline
+                </label>
+                <select
+                  id="order-timeline"
+                  name="timeline"
+                  value={timeline}
+                  onChange={(e) => setTimeline(e.target.value)}
+                  className="w-full min-h-[48px] rounded-xl bg-bg border border-line-strong text-ink text-base sm:text-sm px-3.5 py-2.5 focus:border-accent transition-colors cursor-pointer"
+                >
+                  <option value="Urgent (1-2 Weeks)">Urgent (1–2 weeks)</option>
+                  <option value="Standard (3-6 Weeks)">Standard (3–6 weeks)</option>
+                  <option value="Comprehensive (2-3 Months)">Comprehensive (2–3 months)</option>
+                  <option value="Ongoing Retainer / Hosting">Ongoing support / hosting</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="order-description"
+                className="block text-sm font-medium text-ink mb-1.5"
+              >
+                Project summary
+              </label>
+              <textarea
+                id="order-description"
+                name="description"
+                rows={4}
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="Briefly describe what you'd like to build, key features, or any issues with your current app..."
+                className="w-full rounded-xl bg-bg border border-line-strong text-ink text-base sm:text-sm px-3.5 py-3 focus:border-accent transition-colors"
+              />
+            </div>
+          </fieldset>
+
+          {/* Collapsible Summary Preview */}
+          <details className="group rounded-2xl bg-bg-raised border border-line px-4 py-3">
+            <summary className="flex items-center justify-between gap-2 text-sm font-medium text-ink cursor-pointer select-none">
+              <span>Preview request summary</span>
+              <div className="flex items-center gap-3">
+                <ChevronDown
+                  className="w-4 h-4 text-muted transition-transform duration-200 group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </div>
+            </summary>
+            <div className="pt-3 space-y-2">
+              <div className="flex justify-end">
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center gap-1.5 min-h-[32px] px-2 font-mono text-[11px] uppercase tracking-wider text-muted hover:text-ink transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 h-8 rounded-full border border-line bg-bg hover:bg-bg-sunken text-xs font-medium text-ink cursor-pointer"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
-                      <span className="text-ink font-semibold">Copied</span>
+                      <Check className="w-3.5 h-3.5 text-success" aria-hidden="true" />
+                      <span>Copied</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Copy</span>
+                      <span>Copy text</span>
                     </>
                   )}
                 </button>
               </div>
-
-              {/* Real-time formatted code block */}
-              <div
-                ref={blueprintRef}
-                className="flex-1 bg-bg-sunken border border-line p-4 font-mono text-xs leading-relaxed text-ink overflow-x-auto whitespace-pre-wrap select-all min-h-[300px]"
-              >
+              <pre className="rounded-xl bg-bg border border-line p-4 font-mono text-xs leading-relaxed text-ink overflow-x-auto whitespace-pre-wrap">
                 {generateSpecificationText()}
-              </div>
-
-              {/* Action Buttons */}
-              <div className="pt-6 space-y-2.5">
-                {/* 1. Email Submission */}
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="btn-sheen group w-full inline-flex items-center justify-center gap-2.5 px-5 min-h-[48px] py-3.5 bg-invert-bg text-invert-fg font-mono uppercase text-[11px] tracking-[0.14em] font-semibold hover:opacity-95 transition-opacity cursor-pointer disabled:opacity-60"
-                >
-                  <Mail className="w-4 h-4" aria-hidden="true" />
-                  <span>{isSubmitting ? 'Compiling Order...' : 'Submit Order via Email'}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-                </button>
-
-                {/* 2. Direct WhatsApp */}
-                <button
-                  type="button"
-                  onClick={handleWhatsApp}
-                  className="group w-full inline-flex items-center justify-center gap-2.5 px-5 min-h-[48px] py-3 bg-bg-raised text-ink border border-line hover:border-line-strong font-mono uppercase text-[11px] tracking-[0.14em] font-semibold hover:bg-bg-sunken transition-colors cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4 text-emerald-500" aria-hidden="true" />
-                  <span>Send Blueprint on WhatsApp</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" aria-hidden="true" />
-                </button>
-
-                {/* Direct Contact Info */}
-                <div className="pt-3 border-t border-line flex items-center justify-between font-mono text-[10px] text-faint">
-                  <span>Direct Desk: thyagaraja1983@gmail.com</span>
-                  <span>+91 9113989237</span>
-                </div>
-              </div>
+              </pre>
             </div>
+          </details>
+
+          {/* Submit Actions */}
+          <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="flex-1 inline-flex items-center justify-center gap-2 px-6 h-12 rounded-full bg-invert-bg hover:bg-accent-hover text-invert-fg text-sm sm:text-base font-medium transition-colors shadow-sm active:scale-[0.98] cursor-pointer disabled:opacity-60"
+            >
+              <Mail className="w-4 h-4" aria-hidden="true" />
+              <span>{isSubmitting ? 'Saving...' : 'Send request by email'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleWhatsApp}
+              className="inline-flex items-center justify-center gap-2 px-6 h-12 rounded-full border border-line hover:border-line-strong bg-bg hover:bg-bg-sunken text-ink text-sm sm:text-base font-medium transition-colors active:scale-[0.98] cursor-pointer"
+            >
+              <MessageCircle className="w-4 h-4 text-success" aria-hidden="true" />
+              <span>Send on WhatsApp</span>
+            </button>
           </div>
+
+          <p className="text-center text-xs sm:text-sm text-muted">
+            Or reach us directly at{' '}
+            <a href="mailto:thyagaraja1983@gmail.com" className="text-accent hover:underline">
+              thyagaraja1983@gmail.com
+            </a>{' '}
+            &middot;{' '}
+            <a href="tel:+919113989237" className="text-accent hover:underline">
+              +91 9113989237
+            </a>
+          </p>
         </form>
       </div>
     </section>

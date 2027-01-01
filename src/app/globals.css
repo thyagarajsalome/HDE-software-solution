@@ -4,31 +4,44 @@
 
 :root {
   color-scheme: light dark;
+  --target-size: 24px;
 
-  --bg: #f2f1ee;
-  --bg-raised: #faf9f7;
-  --bg-sunken: #e9e8e4;
-  --ink: #101014;
-  --ink-strong: #000000;
-  --muted: rgba(16, 16, 20, 0.72);
-  --faint: rgba(16, 16, 20, 0.62);
-  --line: rgba(16, 16, 20, 0.16);
-  --line-strong: rgba(16, 16, 20, 0.42);
-  --accent: #1d6ef2;
-  --accent-ink: #1659c4;
-  --invert-bg: #101014;
-  --invert-fg: #f2f1ee;
+  /* Google Workspace Sites–inspired light palette */
+  --bg: #ffffff;
+  --bg-raised: #f8f9fa;
+  --bg-sunken: #f1f3f4;
+  --ink: #202124;
+  --ink-strong: #171717;
+  --muted: #5f6368;
+  --faint: #5f6368;
+  --line: #dadce0;
+  --line-strong: #747775;
+  --accent: #1a73e8;
+  --accent-hover: #1765cc;
+  --accent-soft: #e8f0fe;
+  --accent-ink: #174ea6;
+  --invert-bg: #1a73e8;
+  --invert-fg: #ffffff;
 
-  --scrollbar-thumb: #6b6b70;
-  --scrollbar-track: #e9e8e4;
+  --success: #137333;
+  --success-soft: #e6f4ea;
+  --warning: #b06000;
+  --danger: #c5221f;
 
-  --font-archivo: 'Archivo', system-ui, sans-serif;
-  --font-instrument: 'Instrument Serif', Georgia, serif;
-  --font-inter: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --scrollbar-thumb: #80868b;
+  --scrollbar-track: #f1f3f4;
+
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Roboto', system-ui, -apple-system, sans-serif;
 
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   scrollbar-width: thin;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -40,27 +53,35 @@
 }
 
 [data-theme="dark"], html.dark {
-  --bg: #0b0b0c;
-  --bg-raised: #141416;
-  --bg-sunken: #070708;
-  --ink: #f2f1ee;
+  --bg: #131314;
+  --bg-raised: #1e1f20;
+  --bg-sunken: #282a2c;
+  --ink: #e8eaed;
   --ink-strong: #ffffff;
-  --muted: rgba(242, 241, 238, 0.74);
-  --faint: rgba(242, 241, 238, 0.60);
-  --line: rgba(242, 241, 238, 0.14);
-  --line-strong: rgba(242, 241, 238, 0.32);
-  --accent: #4d96ff;
-  --accent-ink: #80b3ff;
-  --invert-bg: #f2f1ee;
-  --invert-fg: #101014;
+  --muted: #bdc1c6;
+  --faint: #9aa0a6;
+  --line: #3c4043;
+  --line-strong: #8e918f;
+  --accent: #8ab4f8;
+  --accent-hover: #aecbfa;
+  --accent-soft: #1a3359;
+  --accent-ink: #aecbfa;
+  --invert-bg: #8ab4f8;
+  --invert-fg: #131314;
 
-  --scrollbar-thumb: #76767e;
-  --scrollbar-track: #070708;
+  --success: #81c995;
+  --success-soft: #133120;
+  --warning: #fdd663;
+  --danger: #f28b82;
+
+  --scrollbar-thumb: #5f6368;
+  --scrollbar-track: #1e1f20;
 }
 
 @layer base {
   html {
-    scroll-padding-top: 80px;
+    container-type: scroll-state;
+    scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px));
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -72,30 +93,72 @@
   body {
     background-color: var(--bg);
     color: var(--ink);
-    font-family: var(--font-inter), Inter, system-ui, sans-serif;
-    line-height: 1.5;
+    font-family: var(--font-sans), Roboto, system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-wrap: break-word;
     transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  img, video {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  :where(a, code) {
+    overflow-wrap: anywhere;
+  }
+
+  :where(nav, nav ul) {
+    flex-wrap: wrap;
+  }
+
+  :where(button, select, textarea, input:not([type="checkbox"], [type="radio"]), nav a, label:has(input[type="checkbox"], input[type="radio"])) {
+    min-block-size: var(--target-size);
+    min-inline-size: var(--target-size);
   }
 
   h1, h2, h3 {
     text-wrap: balance;
   }
 
-  p {
+  p, li {
     text-wrap: pretty;
   }
 
-  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
   @media (forced-colors: active) {
-    :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
       outline: 2px solid Highlight;
       outline-offset: 2px;
     }
   }
+}
+
+/* Compact sticky header that tucks away while scrolling down */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding-top: env(safe-area-inset-top, 0px);
+  transition: transform 200ms ease-out;
+}
+
+@container scroll-state((scrolled: bottom) and (scrollable: top)) {
+  .top-bar:not(:focus-within):not([data-menu-open="true"]) {
+    transform: translateY(-100%);
+  }
+}
+
+.top-bar.is-hidden:not(:focus-within):not([data-menu-open="true"]) {
+  transform: translateY(-100%);
+}
+
+:target {
+  scroll-margin-top: 5rem;
 }
 
 /* Legacy fallback for browsers without standard scrollbar-color */
@@ -137,66 +200,14 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: rgba(0, 0, 0, 0.8);
+  background-color: rgba(32, 33, 36, 0.6);
   backdrop-filter: blur(4px);
 }
 
-/* Precision grid crosshair decorations */
-.corner-cross {
-  position: relative;
+/* Native details disclosure indicator spacing */
+details > summary {
+  list-style: none;
 }
-.corner-cross::before {
-  content: "+";
-  position: absolute;
-  top: -10px;
-  left: -8px;
-  font-family: var(--font-mono), monospace;
-  font-size: 14px;
-  color: var(--faint);
-  line-height: 1;
-}
-
-/* Pulsing radar dot (opt-in under prefers-reduced-motion: no-preference) */
-@keyframes radar-pulse {
-  0% { transform: scale(0.95); opacity: 0.9; }
-  50% { transform: scale(2.2); opacity: 0; }
-  100% { transform: scale(0.95); opacity: 0; }
-}
-
-.radar-dot {
-  position: relative;
-}
-.radar-dot::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  background-color: currentColor;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .radar-dot::before {
-    animation: radar-pulse 2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
-  }
-}
-
-/* Subtle architectural sheen on primary invert buttons */
-.btn-sheen {
-  position: relative;
-  overflow: hidden;
-}
-.btn-sheen::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
-  transform: translateX(-100%);
-  pointer-events: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .btn-sheen::after {
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .btn-sheen:hover::after {
-    transform: translateX(100%);
-  }
+details > summary::-webkit-details-marker {
+  display: none;
 }
