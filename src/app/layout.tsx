@@ -114,7 +114,8 @@ export default function RootLayout({
               },
               founder: {
                 '@type': 'Person',
-                name: 'Thyagaraja',
+                name: 'Thyagaraja M',
+                jobTitle: 'Product Developer | SaaS & AI Application Developer',
               },
               areaServed: 'Worldwide',
               serviceType: [

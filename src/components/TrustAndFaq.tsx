@@ -102,22 +102,30 @@ export const TrustAndFaq: React.FC<TrustAndFaqProps> = ({ onSelectPackage }) => 
           </div>
         </div>
 
-        {/* 2. Talk directly with the founder */}
+        {/* 2. About the founder */}
         <div className="founder-card max-w-4xl mx-auto rounded-3xl bg-bg border border-line p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="flex items-start gap-4 max-w-xl">
-            <div className="w-12 h-12 rounded-2xl bg-accent-soft text-accent-ink flex items-center justify-center font-display font-bold text-lg flex-shrink-0">
-              T
-            </div>
+            <img
+              src="/images/thyagaraja-m.png"
+              alt="Thyagaraja M"
+              width={64}
+              height={64}
+              loading="lazy"
+              className="w-16 h-16 rounded-full object-cover border border-line flex-shrink-0"
+            />
             <div>
               <h3 className="font-display font-semibold text-lg text-ink">
-                Talk directly with the builder
+                Thyagaraja M
               </h3>
-              <p className="text-sm text-muted leading-relaxed mt-1">
-                I&apos;m <strong className="text-ink font-medium">Thyagaraja</strong>, founder and lead engineer at HDE Software Solutions. When you reach out, I review your project personally and give you a straight answer within 24 hours.
+              <p className="text-sm font-medium text-accent mt-0.5">
+                Product Developer &middot; SaaS &amp; AI Application Developer
+              </p>
+              <p className="text-sm text-muted leading-relaxed mt-2">
+                Founder and lead builder at HDE Software Solutions. When you reach out, I review your project personally and give you a straight answer within 24 hours.
               </p>
               <p className="text-xs text-muted mt-2 inline-flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Bengaluru, India (IST) &middot; Working with clients worldwide</span>
+                <span>Bengaluru, Karnataka &middot; Working with clients worldwide</span>
               </p>
             </div>
           </div>
